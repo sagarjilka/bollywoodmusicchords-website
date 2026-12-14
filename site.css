@@ -129,6 +129,52 @@ button { font: inherit; color: inherit; }
 .features li { display: inline-flex; align-items: center; gap: 10px; }
 .features li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
+/* ---------- How it works ---------- */
+.how {
+  min-height: 100svh; padding: clamp(72px, 10vh, 120px) var(--edge);
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 6vw, 96px); align-items: center;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+.how h2 { font: 400 min(4.2vw, 6.6vh, 60px)/1 var(--display); letter-spacing: -.01em; max-width: 16ch; }
+.intro { margin-top: 18px; max-width: 46ch; color: var(--muted); font-size: 19px; }
+.steps { list-style: none; padding: 0; margin-top: 28px; counter-reset: step; display: grid; }
+.steps li { counter-increment: step; position: relative; padding: 18px 0 18px 64px; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 21px; font: 600 14px/1 var(--mono); color: var(--gold); letter-spacing: .06em; }
+.steps h3 { font: 700 22px/1.2 var(--body); }
+.steps p { margin-top: 6px; color: var(--muted); max-width: 52ch; }
+.steps .mono { font-family: var(--mono); font-size: .86em; color: var(--ink); white-space: nowrap; }
+.steps .plan { max-width: none; margin-top: 8px; font: 600 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+
+/* The phone: the real chart screen in HTML, in the app's own dark theme. */
+.device {
+  justify-self: center; height: min(760px, 78svh); width: auto; max-width: 100%; aspect-ratio: 9 / 18.5; padding: 12px; border-radius: 48px;
+  background: linear-gradient(160deg, #2a221d, #0f0c0a 60%); border: 1px solid rgba(245, 236, 220, .14);
+  box-shadow: -30px 40px 90px rgba(0, 0, 0, .55), inset 1px 1px 0 rgba(255, 255, 255, .06);
+}
+.screen { height: 100%; border-radius: 38px; background: #0d0b0a; padding: 30px 18px 18px; display: flex; flex-direction: column; overflow: hidden; }
+.app-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.app-title { font: 700 20px/1.2 var(--body); }
+.app-sub { font: 500 12px/1.4 var(--body); color: var(--soft); }
+.app-key { display: flex; align-items: center; gap: 8px; font: 600 15px var(--mono); }
+.app-key span { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); }
+.app-key b { color: var(--gold); min-width: 3ch; text-align: center; }
+.app-sec { margin: 16px 0 8px; font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.app-sec i { font-style: normal; color: var(--ink); background: rgba(245, 236, 220, .1); padding: 2px 6px; border-radius: 4px; margin-left: 6px; letter-spacing: 0; text-transform: none; }
+.app-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.app-row span { position: relative; padding: 10px 10px 9px; border-radius: 9px; background: rgba(245, 236, 220, .05); border: 1px solid rgba(245, 236, 220, .1); font: 700 15px/1.2 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+.app-row span.now { background: rgba(230, 189, 103, .16); border-color: var(--gold); }
+.app-row em { display: block; font: 500 10px/1.3 var(--body); color: var(--gold); letter-spacing: 0; font-style: normal; }
+.app-foot { margin-top: auto; display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); font: 500 12px var(--body); color: var(--soft); }
+.app-foot .ok { color: #8fd3a5; }
+.app-foot .ok::before { content: "● "; }
+
+/* One reveal per section, on its picture only: a mask wipe, once, when it comes into view. Text never waits. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { clip-path: inset(100% 0 0 0 round 48px); transform: translateY(24px); transition: clip-path .8s var(--ease-out), transform .8s var(--ease-out); }
+  .js [data-reveal].in { clip-path: inset(0 0 0 0 round 48px); transform: none; }
+}
+
 /* ---------- Entrance (once, on load) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .js .hero h1 .l { clip-path: inset(0 0 100% 0); transform: translateY(.18em); animation: rise .7s var(--ease-out) forwards; }
@@ -163,4 +209,8 @@ button { font: inherit; color: inherit; }
   .song .extra { display: none; }
   .hero-copy { padding-top: 28vh; }
   .btn { width: 100%; justify-content: center; }
+  .how { grid-template-columns: 1fr; min-height: auto; }
+  .how h2 { font-size: min(10vw, 48px); }
+  .device { height: auto; width: min(320px, 86vw); }
+  .steps li { padding-left: 44px; }
 }

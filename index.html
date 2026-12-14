@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,11 +30,18 @@
     <section class="hero" aria-labelledby="hero-h">
       <!-- Stand-in photographs from Wikimedia Commons until we shoot our own (see the footer credit). -->
       <div class="layer layer--guitar" data-depth="22" aria-hidden="true">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Close-up_Acoustic_Guitar.jpg/1920px-Close-up_Acoustic_Guitar.jpg" alt="" decoding="async" fetchpriority="low">
+        <picture>
+          <source type="image/avif" srcset="img/guitar-800.avif 800w, img/guitar-1600.avif 1600w" sizes="70vw">
+          <source type="image/webp" srcset="img/guitar-800.webp 800w, img/guitar-1600.webp 1600w" sizes="70vw">
+          <img src="img/guitar-1280.jpg" alt="" width="1280" height="853" decoding="async">
+        </picture>
       </div>
       <div class="layer layer--keys" data-depth="10">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Clavia_Nord_Stage_-_center_angled_left_%28September_2015_by_Skitterphoto%29_Synthesizer-908298.jpg/1920px-Clavia_Nord_Stage_-_center_angled_left_%28September_2015_by_Skitterphoto%29_Synthesizer-908298.jpg"
-             alt="A stage keyboard's keys and controls, lit warm from one side" fetchpriority="high" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="img/keys-800.avif 800w, img/keys-1280.avif 1280w, img/keys-1920.avif 1920w" sizes="(max-width: 900px) 100vw, 62vw">
+          <source type="image/webp" srcset="img/keys-800.webp 800w, img/keys-1280.webp 1280w, img/keys-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 62vw">
+          <img src="img/keys-1280.jpg" alt="A stage keyboard's keys and controls, lit warm from one side" width="1280" height="848" fetchpriority="high">
+        </picture>
       </div>
       <div class="layer layer--light" aria-hidden="true"></div>
 
@@ -86,8 +93,55 @@
         </ul>
       </div>
     </section>
+
+    <section class="how" id="how" aria-labelledby="how-h">
+      <div class="how-copy">
+        <h2 id="how-h">How Bandish Live works, from setlist to stage</h2>
+        <p class="intro">Three steps before a gig: find each song, set it up the way you play it, and save it in tonight's set.</p>
+        <ol class="steps">
+          <li>
+            <h3>Find the song</h3>
+            <p>The setlist arrives. Search each song and open a chart checked bar by bar by working musicians: <span class="mono">Dm - F -</span>, x2 repeats, lyric cues.</p>
+            <p class="plan">Free for 5 charts a month · Pro for every chart</p>
+          </li>
+          <li>
+            <h3>Make it yours</h3>
+            <p>Soundcheck: the singer wants it a tone lower. One tap re-spells every chord for the new key. Size the text, then add your own changes and notes.</p>
+            <p class="plan">Key and text size free · your own changes with Pro</p>
+          </li>
+          <li>
+            <h3>Save the set</h3>
+            <p>The night before, put the songs in running order, each in its own key. The whole set is saved on your phone, so it opens with no signal.</p>
+            <p class="plan">MD Solo and Premium</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- The app's chart screen, drawn in HTML so it stays sharp and true to the app. -->
+      <div class="device" data-reveal aria-label="The Bulleya chart in the app, in E minor, in tonight's set">
+        <div class="screen">
+          <div class="app-top">
+            <div><p class="app-title">Bulleya</p><p class="app-sub">Song 3 of 12</p></div>
+            <div class="app-key"><span>−</span><b>Em</b><span>+</span></div>
+          </div>
+          <p class="app-sec">Intro</p>
+          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
+          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
+          <p class="app-sec">Prechorus</p>
+          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
+          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
+          <div class="app-row"><span>Am7/F - - -</span><span>B7 - - -</span></div>
+          <p class="app-sec">Chorus <i>x2</i></p>
+          <div class="app-row"><span class="now">Em - G -</span><span>C - Am -</span></div>
+          <div class="app-row"><span>Bm - D -</span><span>C - Em -<em>4 bar fill</em></span></div>
+          <p class="app-sec">Music 1</p>
+          <div class="app-row"><span>Em - G -<em>Synth</em></span><span>C - Am -</span></div>
+          <div class="app-foot"><span class="ok">Ready offline</span><span>Next: song 4</span></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script src="site.js" defer></script>
+  <script src="site.js?v=6" defer></script>
 </body>
 </html>

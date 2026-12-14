@@ -95,6 +95,19 @@ if (layers.length && finePointer.matches && !reduced.matches) {
   }
 }
 
+/* ---------- One mask reveal per section's picture, once, when it comes into view ---------- */
+const reveals = document.querySelectorAll("[data-reveal]");
+if (reveals.length && "IntersectionObserver" in window && !reduced.matches) {
+  // Watch the section, not the masked picture: a fully masked element has no visible area to intersect.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      e.target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.25 });
+  new Set([...reveals].map((el) => el.closest("section") || el.parentElement)).forEach((s) => io.observe(s));
+} else reveals.forEach((el) => el.classList.add("in"));
+
 /* ---------- Magnetic primary button with a liquid fill from the pointer ---------- */
 for (const btn of document.querySelectorAll("[data-magnetic]")) {
   btn.addEventListener("pointermove", (e) => {
