@@ -128,7 +128,7 @@ if (stage) {
   }).join("");
   fitBars(chart);
 
-  // Bandmates' phones show the chorus in the set's key; only the marked bar travels to them, as in the app.
+  // Bandmates' phones show the chorus in their own key; only the marked bar travels to them.
   const mates = [...stage.querySelectorAll("[data-mate]")];
   for (const mate of mates) {
     mate.innerHTML = `<p class="m-strip"><span class="live-dot"></span><b>R7KQ2M</b> · Song 3 of 12</p><p class="m-sub">Following Ravi</p><p class="m-title">Bulleya · <b class="m-key">${SONG.key}</b></p>` +
@@ -136,18 +136,13 @@ if (stage) {
       [0, 2].map((i) => `<div class="app-row">${[i, i + 1].map((b) => `<span data-bar="${CHORUS}-${b}"><span class="bar4">${barHtml(SONG.sections[CHORUS].bars[b])}</span></span>`).join("")}</div>`).join("");
     fitBars(mate);
   }
-  const setMatesToCurrentKey = () => mates.forEach((m) => {
-    m.querySelectorAll(".chord").forEach((c) => (c.textContent = chordIn(c.dataset.chord)));
-    m.querySelector(".m-key").textContent = keyName();
-    fitBars(m);
-  });
-
   const phoneKey = stage.querySelector("[data-phone-key]");
   phoneKey.innerHTML = `<span>${SONG.key}</span>`;
+  // Only the MD's phone follows the key change. Each bandmate reads in their own key (here the song's Dm),
+  // as in the app: the marked bar travels to them, the key doesn't.
   state.listeners.push((delta) => {
     rollKey(phoneKey, delta);
-    const els = [...chart.querySelectorAll(".chord")];
-    swapChords(els, delta);
+    swapChords([...chart.querySelectorAll(".chord")], delta);
     setTimeout(() => fitBars(chart), reduced.matches || !delta ? 0 : 120);
   });
   stage.querySelector("[data-phone-down]").addEventListener("click", () => setKey(-1));
@@ -184,7 +179,7 @@ if (stage) {
     run += 1;
     const chorus = chart.querySelectorAll(".app-sec")[CHORUS];
     chart.scrollTo({ top: step === "band" ? chorus.offsetTop - chart.offsetTop - 6 : 0, behavior: reduced.matches ? "instant" : "smooth" });
-    if (step === "band") { setMatesToCurrentKey(); playSession(run); }
+    if (step === "band") playSession(run);
   }
 
   function clearMarks() { stage.querySelectorAll(".now").forEach((el) => el.classList.remove("now")); stage.querySelector(".beams").innerHTML = ""; }
@@ -302,4 +297,177 @@ for (const btn of document.querySelectorAll("[data-magnetic]")) {
     btn.style.transform = `translate(${(x * 10).toFixed(1)}px, ${(y * 8).toFixed(1)}px)`;
   });
   btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+}
+
+/* ---------- Menu: a native dialog (focus stays inside, Escape closes, focus returns to the button) ---------- */
+const menu = document.getElementById("menu");
+if (menu && typeof menu.showModal === "function") {
+  const openers = [...document.querySelectorAll("[data-menu-open]")];
+  let opener = null;
+  const setExpanded = (v) => openers.forEach((b) => b.setAttribute("aria-expanded", String(v)));
+  const open = (btn) => { clearTimeout(closing); closing = 0; menu.classList.remove("closing"); opener = btn; if (!menu.open) menu.showModal(); setExpanded(true); menu.querySelector(".menu-links a").focus(); };
+  // Closing is quicker than opening; with reduced motion it closes at once.
+  let closing = 0;
+  const close = (then) => {
+    if (closing) return;
+    const finish = () => { closing = 0; menu.classList.remove("closing"); if (menu.open) menu.close(); then?.(); };
+    if (reduced.matches) return finish();
+    menu.classList.add("closing");
+    closing = setTimeout(finish, 150);
+  };
+  openers.forEach((b) => b.addEventListener("click", () => open(b)));
+  menu.querySelector("[data-menu-close]").addEventListener("click", () => close());
+  menu.addEventListener("close", () => { setExpanded(false); opener?.focus({ preventScroll: true }); });
+  menu.addEventListener("cancel", (e) => { e.preventDefault(); close(); }); // Escape, with the same short exit
+  // A link closes the menu first, then goes to its section (the page can't scroll while the menu is open).
+  menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", (e) => {
+    const target = document.querySelector(a.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();
+    opener = null;
+    close(() => {
+      target.scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth" });
+      history.replaceState(null, "", a.getAttribute("href"));
+      target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true });
+    });
+  }));
+}
+
+/* ---------- Slim bar: shown when you scroll back up past the hero, hidden as you read down ---------- */
+const minibar = document.querySelector("[data-minibar]");
+const heroEl = document.querySelector(".hero");
+if (minibar && heroEl) {
+  let last = window.scrollY, shown = false, ticking = false;
+  const set = (v) => {
+    if (v === shown) return;
+    if (!v && minibar.contains(document.activeElement)) return; // never hide the bar from under the keyboard focus
+    shown = v;
+    minibar.classList.toggle("show", v);
+    minibar.setAttribute("aria-hidden", String(!v));
+    minibar.querySelectorAll("a, button").forEach((el) => (v ? el.removeAttribute("tabindex") : el.setAttribute("tabindex", "-1")));
+  };
+  minibar.addEventListener("focusin", () => set(true));
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, past = y > heroEl.offsetHeight * 0.8;
+      if (!past) set(false);
+      else if (y < last - 6) set(true);
+      else if (y > last + 6) set(false);
+      last = y; ticking = false;
+    });
+  }, { passive: true });
+}
+
+/* ---------- Numbers: each figure links to its proof on the page ---------- */
+for (const a of document.querySelectorAll("[data-show-step]")) {
+  a.addEventListener("click", (e) => {
+    const step = document.querySelector(`.step[data-step="${a.dataset.showStep}"]`);
+    if (!step) return;
+    e.preventDefault();
+    document.getElementById("how").scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth" });
+    // Once the section has arrived, show that step (the band session replays from its first bar).
+    setTimeout(() => { step.click(); step.focus({ preventScroll: true }); }, reduced.matches ? 0 : 650);
+  });
+}
+const tryKey = document.querySelector("[data-try-key]");
+if (tryKey) tryKey.addEventListener("click", (e) => {
+  const up = document.querySelector("[data-strip] [data-up]");
+  if (!up) return;
+  e.preventDefault();
+  up.closest("[data-strip]").scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth", block: "center" });
+  setTimeout(() => { up.focus({ preventScroll: true }); up.classList.add("hint"); setTimeout(() => up.classList.remove("hint"), 1600); }, reduced.matches ? 0 : 600);
+});
+
+/* ---------- My charts: a working mini editor. Type a song on the left, the phone shows it as the app does. ---------- */
+const editor = document.querySelector("[data-editor]");
+const preview = document.querySelector("[data-preview]");
+if (editor && preview) {
+  const CHORD = /^([A-G](?:#|b)?)([^\s/|]*)(?:\/([A-G](?:#|b)?))?$/;
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ownKeyBox = document.querySelector("[data-own-key]");
+  const status = document.querySelector("[data-editor-status]");
+  let own = 0;
+
+  // The song's key is its first chord (the editor has a key box; here the first chord stands in for it).
+  const firstChord = () => {
+    const m = /(?:^|[\s|])([A-G](?:#|b)?)(m(?!aj))?/.exec(editor.value.replace(/\[[^\]]*\]/g, " "));
+    return m ? m[1] + (m[2] || "") : null;
+  };
+  const MAJOR_KEYS = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+  function ownKeyName(home) {
+    if (!home) return "–";
+    const minor = home.endsWith("m");
+    const pitch = wrap(NOTE[home.replace(/m$/, "")] + own);
+    return minor ? MINOR_KEYS[pitch] + "m" : MAJOR_KEYS[pitch];
+  }
+  function move(symbol, home) {
+    if (!own || !home) return symbol;
+    const key = ownKeyName(home);
+    return transposeChord(symbol, wrap(own), keyUsesFlats(key), letterShift(home, key));
+  }
+
+  function render() {
+    const home = firstChord();
+    let html = "", n = 0, prev = null, open = false, perBar = 4;
+    const problems = [];
+    const lines = editor.value.split("\n").map((l) => l.trim()).filter(Boolean);
+    const loneRepeat = (l) => /^\(?\s*(?:x\s*(\d+)|(\d+)\s*x)\s*\)?$/i.exec(l || "");
+    lines.forEach((line, li) => {
+      if (loneRepeat(line)) return; // applied to the row above it
+      const head = /^\[(?!note:|cue:)([^\]]+)\]$/i.exec(line) || (!line.includes("|") && /^([A-Za-z][\w ()'-]*?):?$/.exec(line) && !/^to\s/i.test(line) ? [, line.replace(/:$/, "")] : null);
+      if (head) { html += `<p class="app-sec">${esc(head[1])}</p>`; open = true; return; }
+      const jump = /^to\s+(.+)$/i.exec(line);
+      if (jump && !line.includes("|")) { html += `<p class="app-jump">To ${esc(jump[1])}</p>`; return; }
+      if (!line.includes("|")) { problems.push(`"${line}" isn't a section or a row of bars.`); return; }
+      if (!open) { html += `<p class="app-sec">Song</p>`; open = true; }
+      const next = loneRepeat(lines[li + 1]);
+      const inline = /\|\s*x(\d+)\s*$/i.exec(line);
+      const rep = inline ? inline : next ? [, next[1] || next[2]] : null;
+      // A time signature at the start of a row (3/4 | G | D |) changes the time from there on.
+      const sig = /^(\d{1,2})\/(2|4|8|16)\s*/.exec(line);
+      if (sig && sig[2] === "4") perBar = Number(sig[1]);
+      const body = (inline ? line.slice(0, inline.index + 1) : line).replace(/^\d{1,2}\/(?:2|4|8|16)\s*/, "");
+      const cells = body.split("|").map((c) => c.trim()).filter(Boolean);
+      // Two bars to a row on the phone (the app's larger text size); a long line wraps, its repeat on the last row.
+      const barsHtml = cells.map((cell) => {
+        const extras = [];
+        const text = cell.replace(/\[(note|cue):\s*([^\]]*)\]/gi, (_, kind, words) => { extras.push(`<em class="${kind.toLowerCase()}">${esc(words)}</em>`); return " "; }).trim();
+        let toks = text ? text.split(/\s+/) : [];
+        if (toks.length === 1 && toks[0] === "%" && prev) toks = prev;
+        const bad = toks.filter((t) => t !== "-" && t !== "%" && !CHORD.test(t));
+        bad.forEach((t) => problems.push(`"${t}" isn't a chord the app knows.`));
+        // One chord fills the bar's beats; two chords in 4/4 take two beats each; typed dashes are kept.
+        const beatsOf = toks.includes("-") ? toks : toks.length === 1 ? [toks[0], ...Array(Math.max(0, perBar - 1)).fill("-")] : toks.length === 2 && perBar === 4 ? [toks[0], "-", toks[1], "-"] : toks;
+        if (toks.length) prev = toks;
+        const cellsHtml = beatsOf.map((b) => b === "-" ? '<i class="d">-</i>' : bad.includes(b) ? `<b class="bad">${esc(b)}</b>` : `<b>${esc(move(b, home))}</b>`).join("");
+        return `<span><small>${++n}</small><span class="bar4">${cellsHtml}</span>${extras.join("")}</span>`;
+      });
+      for (let r = 0; r < barsHtml.length; r += 2) {
+        const last = r + 2 >= barsHtml.length && rep;
+        html += `<div class="app-row app-row--n${last ? " has-rep" : ""}" style="--n:2">${barsHtml.slice(r, r + 2).join("")}${last ? `<em class="rep">x${rep[1]}</em>` : ""}</div>`;
+      }
+    });
+    if (problems.length) html += `<ul class="problems">${[...new Set(problems)].slice(0, 3).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
+    preview.innerHTML = html || '<p class="empty">Type a section like <code>[Verse 1]</code>, then a row like <code>| G - D - |</code>.</p>';
+    // A long chord runs over the dash after it (hidden), as in the app; in rows of four bars, three letters is long.
+    preview.querySelectorAll(".app-row--n").forEach((row) => {
+      const long = Number(row.style.getPropertyValue("--n")) >= 4 ? 3 : 4;
+      row.querySelectorAll(".bar4").forEach((bar) => [...bar.children].forEach((c, i, all) => {
+        if (c.classList.contains("d") && all[i - 1] && all[i - 1].tagName === "B" && all[i - 1].textContent.length >= long) c.classList.add("under");
+      }));
+    });
+    const summary = problems.length ? [...new Set(problems)][0] : "";
+    if (status.textContent !== summary) status.textContent = summary;
+    const name = ownKeyName(home);
+    if (ownKeyBox.textContent !== name) ownKeyBox.innerHTML = `<span>${esc(name)}</span>`;
+  }
+
+  let t = 0;
+  editor.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 120); });
+  const shiftOwn = (d) => { own += d; render(); };
+  document.querySelector("[data-own-down]")?.addEventListener("click", () => shiftOwn(-1));
+  document.querySelector("[data-own-up]")?.addEventListener("click", () => shiftOwn(1));
+  render();
 }
