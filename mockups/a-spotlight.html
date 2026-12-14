@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: Spotlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0807; --ink:#f6efe2; --muted:#b9ab94; --gold:#e6bd67; --sindoor:#c8362b; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:400 18px/1.6 "Mukta", sans-serif; }
+  .hero { position:relative; min-height:100vh; overflow:hidden; display:grid; grid-template-columns: 1.05fr .95fr; }
+  /* The subject: a guitar under one warm light from the left, on deep dark. */
+  .photo { position:absolute; inset:0 0 0 38%;
+    background:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Close-up_Acoustic_Guitar.jpg/1920px-Close-up_Acoustic_Guitar.jpg") 30% 50%/cover; }
+  .photo::after { content:""; position:absolute; inset:0;
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(10,8,7,.55) 22%, rgba(10,8,7,0) 48%),
+                linear-gradient(0deg, rgba(10,8,7,.85) 0%, rgba(10,8,7,0) 40%); }
+  .nav { position:absolute; top:0; left:0; right:0; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:28px 64px; }
+  .brand { display:flex; gap:12px; align-items:center; font:400 22px "Rozha One", serif; letter-spacing:.01em; }
+  .mark { width:38px; height:38px; border-radius:50%; border:2px solid var(--gold); color:var(--gold); display:grid; place-items:center; font:700 17px "Mukta"; padding-top:2px; }
+  .nav a.small { color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; border-bottom:1px solid var(--gold); padding-bottom:2px; }
+  .copy { position:relative; z-index:2; padding:120px 0 64px 64px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .kicker { font:500 13px "Martian Mono", monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:22px; }
+  h1 { font:400 min(8.4vw, 13.5vh, 128px)/.9 "Rozha One", serif; letter-spacing:-.015em; max-width: 9.5ch; }
+  h1 em { font-style:normal; color:var(--gold); }
+  .lede { margin:26px 0 34px; max-width:44ch; color:var(--muted); font-size:19px; }
+  .cta { display:flex; gap:22px; align-items:center; }
+  .btn { background:var(--gold); color:#1a1307; font:700 17px "Mukta"; padding:16px 28px; border-radius:999px; text-decoration:none; }
+  .ghost { color:var(--ink); font-weight:700; text-decoration:none; }
+  /* The live demo (static here): Bulleya's chorus with key buttons. */
+  .demo { position:relative; z-index:2; align-self:end; margin:0 64px 72px 0; padding:26px 28px; background:rgba(10,8,7,.72); border:1px solid rgba(230,189,103,.28); border-radius:16px; backdrop-filter:none; }
+  .demo-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px; }
+  .song { font:700 16px "Mukta"; } .song span { color:var(--muted); font-weight:400; }
+  .keybox { display:flex; align-items:center; gap:10px; }
+  .keybox button { font:700 15px "Martian Mono"; width:44px; height:44px; border-radius:50%; border:1px solid rgba(246,239,226,.3); background:transparent; color:var(--ink); }
+  .key { font:700 20px "Martian Mono"; color:var(--gold); min-width:56px; text-align:center; }
+  .bars { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid rgba(246,239,226,.18); }
+  .bars div { padding:16px 10px 6px; border-left:1px solid rgba(246,239,226,.18); font:700 24px "Martian Mono"; letter-spacing:-.02em; white-space:nowrap; }
+  .bars div:first-child { border-left:0; padding-left:0; }
+  .bars div i { font-style:normal; color:var(--muted); font-weight:500; margin-left:10px; }
+  .facts { display:flex; gap:28px; margin-top:16px; font:500 12px "Martian Mono"; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+  .tag { position:fixed; bottom:12px; right:16px; z-index:9; font:12px monospace; color:#777; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="photo" role="img" aria-label="An acoustic guitar's strings and soundhole under one warm light"></div>
+  <header class="nav">
+    <div class="brand"><span class="mark">सा</span>Bandish Live</div>
+    <a class="small" href="#">Plans</a>
+  </header>
+  <div class="copy">
+    <p class="kicker">For wedding, sangeet and live bands</p>
+    <h1>Accurate chords for <em>Bollywood</em> songs.</h1>
+    <p class="lede">Written and checked by working musicians, bar by bar. Change key in one tap, and keep the whole band on the same bar.</p>
+    <div class="cta"><a class="btn" href="#">Get it on the App Store</a><a class="ghost" href="#">See the plans</a></div>
+  </div>
+  <div class="demo" aria-label="Try it: change the key of Bulleya's chorus">
+    <div class="demo-top">
+      <p class="song">Bulleya <span>· Chorus</span></p>
+      <div class="keybox"><button aria-label="Key down">−</button><span class="key">Dm</span><button aria-label="Key up">+</button></div>
+    </div>
+    <div class="bars"><div>Dm<i>F</i></div><div>Bb<i>Gm</i></div><div>Am<i>C</i></div><div>Bb<i>Dm</i></div></div>
+    <p class="facts"><span>12 keys</span><span>Spelled right in each</span><span>Works offline</span></p>
+  </div>
+</section>
+<p class="tag">A · Spotlight</p>
+</body>
+</html>
