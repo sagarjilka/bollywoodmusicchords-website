@@ -1,7 +1,17 @@
 /* The song list page. Loaded after site.css and legal.css, and uses their tokens, header, button and footer. */
 
+/* Until Rozha One arrives, the page's headings are set in Times New Roman with Rozha One's line metrics, so the text
+   does not move when the font swaps in. No size-adjust: Times stays narrower than Rozha One, so the fallback "The song
+   list" can never wrap onto more lines than the real one. Tinos and Liberation Serif have Times's widths. */
+@font-face {
+  font-family: "Rozha One fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Tinos"), local("Liberation Serif");
+  ascent-override: 99.8%; descent-override: 42.2%; line-gap-override: 0%;
+}
+
 /* ---------- The page: the pitch on the left, the list on the right ---------- */
 .songs-page {
+  --display: "Rozha One", "Rozha One fallback", "Times New Roman", serif;
   flex: 1;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 112px);
   align-items: start;
@@ -9,7 +19,9 @@
 }
 .songs-head { position: sticky; top: 40px; }
 .songs-head h1 { font: 400 clamp(48px, 5.6vw, 88px)/.95 var(--display); letter-spacing: -.012em; text-wrap: balance; }
-.songs-intro { margin-top: 22px; max-width: 34ch; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); }
+/* 19.55em is 34ch in Mukta. Not ch itself: a "0" in the fallback font is 10% narrower, which made the paragraph narrower
+   and one line taller until Mukta arrived, pushing the list down. */
+.songs-intro { margin-top: 22px; max-width: 19.55em; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); }
 .songs-intro a, .songs-empty a {
   color: var(--gold); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
   text-decoration-color: rgba(230, 189, 103, .5); transition: text-decoration-color .15s;
@@ -20,6 +32,8 @@
 /* ---------- Search: stays at the top of the screen while the list scrolls under it ---------- */
 .songs-body { min-width: 0; }
 .songs-search { position: sticky; top: 0; z-index: 2; padding: 14px 0 18px; background: var(--bg); }
+/* Its place is kept until songs.js shows it. !important to beat site.css's [hidden] { display: none !important }. */
+.songs-js .songs-search[hidden] { display: block !important; visibility: hidden; }
 .songs-label { display: block; margin-bottom: 8px; font: 700 15px/1.3 var(--body); color: var(--muted); }
 .songs-field { position: relative; }
 .songs-field svg {

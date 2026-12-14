@@ -25,9 +25,12 @@
   <!-- Same fonts as the home page, loaded without holding up the first paint. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap"></noscript>
+  <!-- Lets songs.css hold the search box's place until songs.js shows it, so the list does not jump down. Not the
+       "js" class: site.css animates .js .actions on the home page. -->
+  <script>document.documentElement.classList.add("songs-js");</script>
   <link rel="stylesheet" href="site.css?v=31">
   <link rel="stylesheet" href="legal.css?v=3">
-  <link rel="stylesheet" href="songs.css?v=1">
+  <link rel="stylesheet" href="songs.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,13 +71,13 @@
       <section class="songs-group" aria-labelledby="songs-a">
         <h2 class="songs-letter" id="songs-a">A</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Alisha Chinai / Mahalaxmi / Sonu Nigam, Shankar Ehsaan Loy"><span class="tune-title">Aaj Ki Raat  (Don)</span><span class="tune-meta">Don · 2006</span></li>
+          <li class="tune" data-also="Alisha Chinai / Mahalakshmi Iyer / Sonu Nigam, Shankar Ehsaan Loy"><span class="tune-title">Aaj Ki Raat (Don)</span><span class="tune-meta">Don · 2006</span></li>
           <li class="tune" data-also="Madhubanti Bagchi / Divya Kumar / Sachin Jigar, Sachin Jigar"><span class="tune-title">Aaj Ki Raat (Stree 2)</span><span class="tune-meta">Stree 2 · 2024</span></li>
           <li class="tune" data-also="Kavita Krishnamurthy / Kumar Sanu, Jatin Lalit"><span class="tune-title">Aaj Main Upar</span><span class="tune-meta">Khamoshi · 1996</span></li>
-          <li class="tune" data-also="Arijit Singh, Pritam"><span class="tune-title">Aaj Se Teri</span><span class="tune-meta">Padman · 2015</span></li>
+          <li class="tune" data-also="Arijit Singh, Amit Trivedi"><span class="tune-title">Aaj Se Teri</span><span class="tune-meta">Pad Man · 2018</span></li>
           <li class="tune" data-also="Lata Mangeshkar, R D Burman"><span class="tune-title">Aaja Piya Tohe</span><span class="tune-meta">Baharon Ke Sapne · 1967</span></li>
           <li class="tune" data-also="Sonu Nigam, Ajay Atul"><span class="tune-title">Abhi Mujhme Kahin</span><span class="tune-meta">Agneepath · 2012</span></li>
-          <li class="tune" data-also="Arijit Singh, Pritam"><span class="tune-title">Ae Dil Hain Mushkil</span><span class="tune-meta">Ae Dil Hain Mushkil · 2016</span></li>
+          <li class="tune" data-also="Arijit Singh, Pritam"><span class="tune-title">Ae Dil Hai Mushkil</span><span class="tune-meta">Ae Dil Hai Mushkil · 2016</span></li>
           <li class="tune" data-also="Udit Narayan &amp; Alka Yagnik, Anand Milind"><span class="tune-title">Ae Mere Humsafar</span><span class="tune-meta">Qayamat Se Qayamat Tak · 1988</span></li>
           <li class="tune" data-also="Lata Mangeshkar, Shankar Jaikishan"><span class="tune-title">Ajeeb Daastaan</span><span class="tune-meta">Dil Apna Aur Preet Parai · 1960</span></li>
           <li class="tune" data-also="Udit Narayan / Alka Yagnik, Anand Milind"><span class="tune-title">Akele Hain To Kya Gham</span><span class="tune-meta">Qayamat Se Qayamat Tak · 1988</span></li>
@@ -86,9 +89,9 @@
           <li class="tune" data-also="Lata Mangeshkar, Laxmikant Pyarelal"><span class="tune-title">Bhor Bhaye Panghat</span><span class="tune-meta">Satyam Shivam Sundaram · 1978</span></li>
           <li class="tune" data-also="Lata Mangeshkar &amp; Mukesh, Ravi"><span class="tune-title">Bikhra Ke Zulfen</span><span class="tune-meta">Nazrana · 1961</span></li>
           <li class="tune" data-also="Richa Sharma &amp; Anand Raj Anand, Pritam"><span class="tune-title">Billo Rani</span><span class="tune-meta">Goal · 2007</span></li>
-          <li class="tune" data-also="Udit Narayan &amp; Kavita Krishnamurty, Jatin Lalit"><span class="tune-title">Bin Tere Sanam</span><span class="tune-meta">Yaara Dildaara · 1991</span></li>
+          <li class="tune" data-also="Udit Narayan &amp; Kavita Krishnamurthy, Jatin Lalit"><span class="tune-title">Bin Tere Sanam</span><span class="tune-meta">Yaara Dildara · 1991</span></li>
           <li class="tune" data-also="Lata Mangeshkar, Laxmikant Pyarelal"><span class="tune-title">Bindiya Chamkegi</span><span class="tune-meta">Do Raaste · 1969</span></li>
-          <li class="tune" data-also="Arijit Singh, Sanjay Leela Bhansali"><span class="tune-title">Binte Dil</span><span class="tune-meta">Padmavaat · 2018</span></li>
+          <li class="tune" data-also="Arijit Singh, Sanjay Leela Bhansali"><span class="tune-title">Binte Dil</span><span class="tune-meta">Padmaavat · 2018</span></li>
           <li class="tune" data-also="Rahat Fateh Ali Khan &amp; Mahalakshmi Iyer, Shankar Ehsaan Loy"><span class="tune-title">Bol Na Halke</span><span class="tune-meta">Jhoom Barabar Jhoom · 2007</span></li>
           <li class="tune" data-also="Amit Mishra and Shilpa Rao, Pritam"><span class="tune-title">Bulleya</span><span class="tune-meta">Ae Dil Hai Mushkil · 2016</span></li>
         </ul>
@@ -96,29 +99,29 @@
       <section class="songs-group" aria-labelledby="songs-c">
         <h2 class="songs-letter" id="songs-c">C</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Mohammed Rafi, R D Burman"><span class="tune-title">Chaand Mera Dil</span><span class="tune-meta">Hum Kisi Se Kam Nahin · 1977</span></li>
+          <li class="tune" data-also="Mohammed Rafi, R D Burman"><span class="tune-title">Chaand Mera Dil</span><span class="tune-meta">Hum Kisise Kum Naheen · 1977</span></li>
           <li class="tune" data-also="Abhijeet, Jatin Lalit"><span class="tune-title">Chaand Taare</span><span class="tune-meta">Yes Boss · 1997</span></li>
           <li class="tune" data-also="Arijit Singh &amp; Shilpa Rao, Anirudh Ravichander"><span class="tune-title">Chaleya</span><span class="tune-meta">Jawan · 2023</span></li>
-          <li class="tune" data-also="Kavita Krishnamurty / Mohammed Salamat / Domnique Cerejo, Ismail Darbar"><span class="tune-title">Chand Chupa Badal Mein</span><span class="tune-meta">Hum Dil De Chuke Sanam · 1999</span></li>
-          <li class="tune" data-also="Hari Haran / Sadhana Sargam, A R Rahman"><span class="tune-title">Chanda Re</span><span class="tune-meta">Sapnay · 1997</span></li>
+          <li class="tune" data-also="Udit Narayan / Alka Yagnik, Ismail Darbar"><span class="tune-title">Chand Chupa Badal Mein</span><span class="tune-meta">Hum Dil De Chuke Sanam · 1999</span></li>
+          <li class="tune" data-also="Hariharan / Sadhana Sargam, A R Rahman"><span class="tune-title">Chanda Re</span><span class="tune-meta">Sapnay · 1997</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-d">
         <h2 class="songs-letter" id="songs-d">D</h2>
         <ul class="songs-rows" role="list">
           <li class="tune" data-also="Shankar Mahadevan, Sunidhi Chauhan &amp; Vishal Dadlani, Vishal Shekhar"><span class="tune-title">Desi Girl</span><span class="tune-meta">Dostana · 2008</span></li>
-          <li class="tune" data-also="Minmini, A R Rahman"><span class="tune-title">Dil Hain Chhota Sa</span><span class="tune-meta">Roja · 1992</span></li>
-          <li class="tune" data-also="Kumar Sanu &amp; Anuradha Paudwal, Nadeem Shravan"><span class="tune-title">Dil Hain Ke Manta Nahin</span><span class="tune-meta">Dil Hain Ke Manta Nahin · 1991</span></li>
+          <li class="tune" data-also="Minmini, A R Rahman"><span class="tune-title">Dil Hai Chhota Sa</span><span class="tune-meta">Roja · 1992</span></li>
+          <li class="tune" data-also="Kumar Sanu &amp; Anuradha Paudwal, Nadeem Shravan"><span class="tune-title">Dil Hai Ke Manta Nahin</span><span class="tune-meta">Dil Hai Ke Manta Nahin · 1991</span></li>
           <li class="tune" data-also="Mukesh, Shankar Jaikishan"><span class="tune-title">Dost Dost Na Raha</span><span class="tune-meta">Sangam · 1964</span></li>
           <li class="tune"><span class="tune-title">Dream Girl</span></li>
-          <li class="tune" data-also="Nusrat Fateh Ali Khan, Nadeem Shravan"><span class="tune-title">Dulhe Ka Sehera</span><span class="tune-meta">Dhadkan · 2000</span></li>
-          <li class="tune" data-also="Asha Bhosle &amp; R D Burman, R D Burman"><span class="tune-title">Duniya Mein Logo Ko</span><span class="tune-meta">Apna Desh · 1971</span></li>
+          <li class="tune" data-also="Nusrat Fateh Ali Khan, Nadeem Shravan"><span class="tune-title">Dulhe Ka Sehra</span><span class="tune-meta">Dhadkan · 2000</span></li>
+          <li class="tune" data-also="Asha Bhosle &amp; R D Burman, R D Burman"><span class="tune-title">Duniya Mein Logon Ko</span><span class="tune-meta">Apna Desh · 1972</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-g">
         <h2 class="songs-letter" id="songs-g">G</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Arijit Singh, Shashawat Sachdev"><span class="tune-title">Gehra Hua</span><span class="tune-meta">Dhurandhar · 2025</span></li>
+          <li class="tune" data-also="Arijit Singh, Shashwat Sachdev"><span class="tune-title">Gehra Hua</span><span class="tune-meta">Dhurandhar · 2025</span></li>
           <li class="tune" data-also="Arijit Singh &amp; Antara Mitra, Pritam"><span class="tune-title">Gerua</span><span class="tune-meta">Dilwale · 2015</span></li>
         </ul>
       </section>
@@ -132,34 +135,34 @@
       <section class="songs-group" aria-labelledby="songs-i">
         <h2 class="songs-letter" id="songs-i">I</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Mohammed Rafi / Asha Bhosle, O P Naiyyar"><span class="tune-title">Ishaaron Ishaaron</span><span class="tune-meta">Kashmir Ki Kali · 1964</span></li>
-          <li class="tune" data-also="Sonu Nigam &amp; Shreya Goshal, Salim Sulaiman"><span class="tune-title">Ishq Hua</span><span class="tune-meta">Aaja Nachle · 2007</span></li>
+          <li class="tune" data-also="Mohammed Rafi / Asha Bhosle, O P Nayyar"><span class="tune-title">Ishaaron Ishaaron</span><span class="tune-meta">Kashmir Ki Kali · 1964</span></li>
+          <li class="tune" data-also="Sonu Nigam &amp; Shreya Ghoshal, Salim Sulaiman"><span class="tune-title">Ishq Hua</span><span class="tune-meta">Aaja Nachle · 2007</span></li>
           <li class="tune" data-also="Kamal Khan / Sunidhi Chauhan, Vishal Shekhar"><span class="tune-title">Ishq Sufiyana</span><span class="tune-meta">The Dirty Picture · 2011</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-j">
         <h2 class="songs-letter" id="songs-j">J</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Lata Mangeshkar, O P Nayar"><span class="tune-title">Jaaiye Aap Kahan</span><span class="tune-meta">Mere Sanam · 1965</span></li>
-          <li class="tune" data-also="Mukesh, Shankar Jaikishan"><span class="tune-title">Jaane Kaha Gaye Woh Din</span><span class="tune-meta">Mera Naam Joker · 1970</span></li>
+          <li class="tune" data-also="Asha Bhosle, O P Nayyar"><span class="tune-title">Jaaiye Aap Kahan</span><span class="tune-meta">Mere Sanam · 1965</span></li>
+          <li class="tune" data-also="Mukesh, Shankar Jaikishan"><span class="tune-title">Jaane Kahan Gaye Woh Din</span><span class="tune-meta">Mera Naam Joker · 1970</span></li>
           <li class="tune" data-also="Rahat Fateh Ali Khan, Vishal Shekhar"><span class="tune-title">Jag Ghoomeya</span><span class="tune-meta">Sultan · 2016</span></li>
           <li class="tune" data-also="Lata Mangeshkar / M G Sreekumar, A R Rahman"><span class="tune-title">Jiya Jale</span><span class="tune-meta">Dil Se · 1998</span></li>
-          <li class="tune" data-also="Neeti Mohan, A R Rahman"><span class="tune-title">Jiya Re JTHJ</span><span class="tune-meta">Jab Tak Hain Jaan · 2012</span></li>
+          <li class="tune" data-also="Neeti Mohan, A R Rahman"><span class="tune-title">Jiya Re</span><span class="tune-meta">Jab Tak Hai Jaan · 2012</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-k">
         <h2 class="songs-letter" id="songs-k">K</h2>
         <ul class="songs-rows" role="list">
           <li class="tune" data-also="Mahalakshmi Iyer, M M Keeravani"><span class="tune-title">Kabhi Shaam Dhale</span><span class="tune-meta">Sur · 2002</span></li>
-          <li class="tune" data-also="Rekha Bhardwaj, Pritam"><span class="tune-title">Kabira</span><span class="tune-meta">Yeh Jawaani Hain Deewani · 2013</span></li>
+          <li class="tune" data-also="Rekha Bhardwaj, Pritam"><span class="tune-title">Kabira</span><span class="tune-meta">Yeh Jawaani Hai Deewani · 2013</span></li>
           <li class="tune" data-also="Mukesh, Salil Chowdhury"><span class="tune-title">Kahin Door Jab Din</span><span class="tune-meta">Anand · 1971</span></li>
-          <li class="tune" data-also="Arijit Singh, Pritam Chakraborty"><span class="tune-title">Kalank</span><span class="tune-meta">Kalank · 2019</span></li>
-          <li class="tune" data-also="Kishore Kumar &amp; Lata Mangeshkar, R D Burman"><span class="tune-title">Karvatein Badaltein Rahe</span><span class="tune-meta">Aap Ki Kasam · 1974</span></li>
-          <li class="tune" data-also="Kishore Kumar &amp; Asha Bhosle, R D Burman"><span class="tune-title">Kehdoon tumhein</span><span class="tune-meta">Deewaar · 1975</span></li>
-          <li class="tune" data-also="K S Chitra, A R Rahman"><span class="tune-title">Kehena Hi Kya</span><span class="tune-meta">Bombay · 1995</span></li>
-          <li class="tune" data-also="Alyssa Mendonsa &amp; Mohit Chauhan, Shankar Ehsaan Loy"><span class="tune-title">Khaabon Ke Parindey</span><span class="tune-meta">Zindagi Na Milegi Dobaara · 2011</span></li>
+          <li class="tune" data-also="Arijit Singh, Pritam"><span class="tune-title">Kalank</span><span class="tune-meta">Kalank · 2019</span></li>
+          <li class="tune" data-also="Kishore Kumar &amp; Lata Mangeshkar, R D Burman"><span class="tune-title">Karvatein Badalte Rahe</span><span class="tune-meta">Aap Ki Kasam · 1974</span></li>
+          <li class="tune" data-also="Kishore Kumar &amp; Asha Bhosle, R D Burman"><span class="tune-title">Kehdoon Tumhein</span><span class="tune-meta">Deewaar · 1975</span></li>
+          <li class="tune" data-also="K S Chitra, A R Rahman"><span class="tune-title">Kehna Hi Kya</span><span class="tune-meta">Bombay · 1995</span></li>
+          <li class="tune" data-also="Alyssa Mendonsa &amp; Mohit Chauhan, Shankar Ehsaan Loy"><span class="tune-title">Khaabon Ke Parindey</span><span class="tune-meta">Zindagi Na Milegi Dobara · 2011</span></li>
           <li class="tune" data-also="Mohammed Rafi &amp; Lata Mangeshkar, R D Burman"><span class="tune-title">Kitna Pyaara Vaada</span><span class="tune-meta">Caravan · 1971</span></li>
-          <li class="tune" data-also="Mohammed Rafi, R D Burman"><span class="tune-title">Kya Hua Tera Vada</span><span class="tune-meta">Hum Kisi Se Kam Naheen · 1977</span></li>
+          <li class="tune" data-also="Mohammed Rafi, R D Burman"><span class="tune-title">Kya Hua Tera Vada</span><span class="tune-meta">Hum Kisise Kum Naheen · 1977</span></li>
           <li class="tune" data-also="Lata Mangeshkar, R D Burman"><span class="tune-title">Kya Jaanu Sajan</span><span class="tune-meta">Baharon Ke Sapne · 1967</span></li>
           <li class="tune" data-also="Kishore Kumar &amp; Lata Mangeshkar, R D Burman"><span class="tune-title">Kya Yahi Pyar</span><span class="tune-meta">Rocky · 1981</span></li>
         </ul>
@@ -167,23 +170,23 @@
       <section class="songs-group" aria-labelledby="songs-l">
         <h2 class="songs-letter" id="songs-l">L</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Arijit Singh / Osman Mir / Altamash Faridi, Sanjay Leela Bhansali"><span class="tune-title">Laal Ishq</span><span class="tune-meta">Goliyon ki Raasleela Ram-Leela · 2013</span></li>
-          <li class="tune" data-also="Lata Mangeshkar, Madan Mohan"><span class="tune-title">Lagja Galen Original</span><span class="tune-meta">Woh Kaun Thi · 1964</span></li>
+          <li class="tune" data-also="Arijit Singh / Osman Mir / Altamash Faridi, Sanjay Leela Bhansali"><span class="tune-title">Laal Ishq</span><span class="tune-meta">Goliyon Ki Raasleela Ram-Leela · 2013</span></li>
+          <li class="tune" data-also="Lata Mangeshkar, Madan Mohan"><span class="tune-title">Lag Jaa Gale (Original)</span><span class="tune-meta">Woh Kaun Thi? · 1964</span></li>
           <li class="tune" data-also="Reshma, Laxmikant Pyarelal"><span class="tune-title">Lambi Judai</span><span class="tune-meta">Hero · 1983</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-m">
         <h2 class="songs-letter" id="songs-m">M</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Rahat Fateh Ali Khan &amp; Krishna Beura, Himesh Reshamiya"><span class="tune-title">Main Jahan Rahoon</span><span class="tune-meta">Namastey London · 2007</span></li>
+          <li class="tune" data-also="Rahat Fateh Ali Khan &amp; Krishna Beura, Himesh Reshammiya"><span class="tune-title">Main Jahan Rahoon</span><span class="tune-meta">Namastey London · 2007</span></li>
           <li class="tune" data-also="Mohammed Rafi, R D Burman"><span class="tune-title">Maine Poocha Chaand</span><span class="tune-meta">Abdullah · 1980</span></li>
           <li class="tune" data-also="Rahat Fateh Ali Khan, Shahzad Hasan / Rohail Hyatt"><span class="tune-title">Mann Ki Lagan</span><span class="tune-meta">Paap · 2003</span></li>
-          <li class="tune" data-also="SP Balasubramaniam &amp; Lata Mangeshkar, RaamLaxman"><span class="tune-title">Mere Rang Mein</span><span class="tune-meta">Maine Pyar Kiya · 1989</span></li>
-          <li class="tune" data-also="Shafqat Amanat Ali, Shankar Ehsaan Loy"><span class="tune-title">Mitwa</span><span class="tune-meta">Kabhi Alvida Na Kehena · 2006</span></li>
-          <li class="tune" data-also="Monali Thakur, Anu Malik"><span class="tune-title">Moh Moh Ke Dhaage</span><span class="tune-meta">Dam Laga Ke Haisha · 2015</span></li>
-          <li class="tune" data-also="Monali Thakur, Anu Malik"><span class="tune-title">Moh Moh Ke Dhaage Orig</span><span class="tune-meta">Dam Laga Ke Haisha · 2015</span></li>
+          <li class="tune" data-also="S P Balasubrahmanyam, Raamlaxman"><span class="tune-title">Mere Rang Mein</span><span class="tune-meta">Maine Pyar Kiya · 1989</span></li>
+          <li class="tune" data-also="Shafqat Amanat Ali, Shankar Ehsaan Loy"><span class="tune-title">Mitwa</span><span class="tune-meta">Kabhi Alvida Naa Kehna · 2006</span></li>
+          <li class="tune" data-also="Monali Thakur, Anu Malik"><span class="tune-title">Moh Moh Ke Dhaage</span><span class="tune-meta">Dum Laga Ke Haisha · 2015</span></li>
+          <li class="tune" data-also="Monali Thakur, Anu Malik"><span class="tune-title">Moh Moh Ke Dhaage Orig</span><span class="tune-meta">Dum Laga Ke Haisha · 2015</span></li>
           <li class="tune" data-also="Mohammed Rafi, Ravi"><span class="tune-title">Mujhe Ishq Hai</span><span class="tune-meta">Umeed · 1971</span></li>
-          <li class="tune" data-also="Kishore Kumar / Mohamd Rafi, Kalyanji Anandji"><span class="tune-title">Muqaddar Ka Sikander</span><span class="tune-meta">Muqaddar Ka Sikander · 1978</span></li>
+          <li class="tune" data-also="Kishore Kumar / Mohammed Rafi, Kalyanji Anandji"><span class="tune-title">Muqaddar Ka Sikandar</span><span class="tune-meta">Muqaddar Ka Sikandar · 1978</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-n">
@@ -195,14 +198,14 @@
       <section class="songs-group" aria-labelledby="songs-o">
         <h2 class="songs-letter" id="songs-o">O</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Shahid Mallya &amp; Rahat Fateh Ali Khan, Pritam"><span class="tune-title">O Rabba Main To Margaya</span><span class="tune-meta">Mausam · 2011</span></li>
+          <li class="tune" data-also="Shahid Mallya &amp; Rahat Fateh Ali Khan, Pritam"><span class="tune-title">O Rabba Main To Mar Gaya</span><span class="tune-meta">Mausam · 2011</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-p">
         <h2 class="songs-letter" id="songs-p">P</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Sunidhi Chauhan &amp; Rana Mazumder, Pritam"><span class="tune-title">Parda</span><span class="tune-meta">Once Upon A Time in Mumbai · 2010</span></li>
-          <li class="tune" data-also="Mohamed Rafi &amp; Lata Mangeshkar, Laxmikant Pyarelal"><span class="tune-title">Patta Patta</span><span class="tune-meta">Ek Nazar · 1972</span></li>
+          <li class="tune" data-also="Sunidhi Chauhan &amp; Rana Mazumder, Pritam"><span class="tune-title">Parda</span><span class="tune-meta">Once Upon a Time in Mumbaai · 2010</span></li>
+          <li class="tune" data-also="Mohammed Rafi &amp; Lata Mangeshkar, Laxmikant Pyarelal"><span class="tune-title">Patta Patta</span><span class="tune-meta">Ek Nazar · 1972</span></li>
           <li class="tune" data-also="Atif Aslam, Pritam"><span class="tune-title">Pehli Nazar</span><span class="tune-meta">Race · 2008</span></li>
         </ul>
       </section>
@@ -211,13 +214,13 @@
         <ul class="songs-rows" role="list">
           <li class="tune" data-also="Kishore Kumar &amp; Lata Mangeshkar, R D Burman"><span class="tune-title">Saagar Kinaare</span><span class="tune-meta">Saagar · 1985</span></li>
           <li class="tune" data-also="Madhubanti Bagchi &amp; Jasmine Sandlas, Shashwat Sachdev"><span class="tune-title">Shararat</span><span class="tune-meta">Dhurandhar · 2025</span></li>
-          <li class="tune" data-also="Arijit Singh &amp; Tulsi Kumar, Amaal Malik"><span class="tune-title">Soch Na Sake</span><span class="tune-meta">Airlift · 2015</span></li>
+          <li class="tune" data-also="Arijit Singh &amp; Tulsi Kumar, Amaal Mallik"><span class="tune-title">Soch Na Sake</span><span class="tune-meta">Airlift · 2016</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-t">
         <h2 class="songs-letter" id="songs-t">T</h2>
         <ul class="songs-rows" role="list">
-          <li class="tune" data-also="Kailash Kher, Kailash Kher"><span class="tune-title">Teri Deewani</span><span class="tune-meta">Kailasa Private Album · 2006</span></li>
+          <li class="tune" data-also="Kailash Kher, Kailash Kher / Paresh Kamath / Naresh Kamath"><span class="tune-title">Teri Deewani</span><span class="tune-meta">Kailasa Private Album · 2006</span></li>
         </ul>
       </section>
       <section class="songs-group" aria-labelledby="songs-w">
@@ -237,7 +240,7 @@
         <h2 class="songs-letter" id="songs-z">Z</h2>
         <ul class="songs-rows" role="list">
           <li class="tune" data-also="Arijit Singh &amp; Harshdeep Kaur, Pritam"><span class="tune-title">Zaalima</span><span class="tune-meta">Raees · 2017</span></li>
-          <li class="tune" data-also="Chinmayi Sreepaada &amp; Shekhar Ravjiani, Vishal Shekhar"><span class="tune-title">Zehnaseeb</span><span class="tune-meta">Hasee To Phasee · 2014</span></li>
+          <li class="tune" data-also="Chinmayi Sripaada &amp; Shekhar Ravjiani, Vishal Shekhar"><span class="tune-title">Zehnaseeb</span><span class="tune-meta">Hasee Toh Phasee · 2014</span></li>
         </ul>
       </section>
       <!-- songs:end -->
