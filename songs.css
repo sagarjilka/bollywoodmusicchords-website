@@ -1,0 +1,78 @@
+/* The song list page. Loaded after site.css and legal.css, and uses their tokens, header, button and footer. */
+
+/* ---------- The page: the pitch on the left, the list on the right ---------- */
+.songs-page {
+  flex: 1;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 112px);
+  align-items: start;
+  padding: clamp(56px, 9vh, 104px) var(--edge) clamp(72px, 11vh, 128px);
+}
+.songs-head { position: sticky; top: 40px; }
+.songs-head h1 { font: 400 clamp(48px, 5.6vw, 88px)/.95 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.songs-intro { margin-top: 22px; max-width: 34ch; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); }
+.songs-intro a, .songs-empty a {
+  color: var(--gold); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-decoration-color: rgba(230, 189, 103, .5); transition: text-decoration-color .15s;
+}
+.songs-intro a:hover, .songs-empty a:hover { text-decoration-color: var(--gold); }
+.songs-head .actions { margin-top: 36px; }
+
+/* ---------- Search: stays at the top of the screen while the list scrolls under it ---------- */
+.songs-body { min-width: 0; }
+.songs-search { position: sticky; top: 0; z-index: 2; padding: 14px 0 18px; background: var(--bg); }
+.songs-label { display: block; margin-bottom: 8px; font: 700 15px/1.3 var(--body); color: var(--muted); }
+.songs-field { position: relative; }
+.songs-field svg {
+  position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); pointer-events: none;
+  fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round;
+}
+.songs-field input {
+  width: 100%; min-height: 56px; padding: 0 18px 0 50px;
+  border: 1px solid rgba(245, 236, 220, .45); border-radius: 14px; background: var(--bg-2); /* border about 4:1 on page and field */
+  font: 400 18px/1.2 var(--body); color: var(--ink); caret-color: var(--gold);
+  transition: border-color .15s;
+  -webkit-appearance: none; appearance: none;
+}
+.songs-field input::placeholder { color: var(--soft); opacity: 1; }
+.songs-field input:hover { border-color: rgba(245, 236, 220, .7); }
+.songs-field input:focus { border-color: var(--gold); }
+.songs-field input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.songs-field input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* ---------- The list: grouped by first letter, two columns on a wide screen ---------- */
+.songs-group {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: start;
+  border-top: 1px solid var(--line); break-inside: avoid;
+}
+.songs-letter { padding-top: 12px; font: 400 30px/1 var(--display); color: var(--gold); }
+.songs-rows { padding: 0; list-style: none; }
+.tune { display: flex; flex-direction: column; padding: 11px 0 12px; }
+.tune + .tune { border-top: 1px solid rgba(245, 236, 220, .08); }
+.tune-title { font: 700 19px/1.3 var(--body); color: var(--ink); overflow-wrap: anywhere; }
+.tune-meta { margin-top: 2px; font-size: 15.5px; line-height: 1.4; color: var(--muted); }
+
+.songs-empty { padding: 28px 0 8px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.5; }
+.songs-empty.is-checking { color: var(--muted); } /* the live list is still loading */
+
+@media (min-width: 1180px) {
+  .songs { columns: 2; column-gap: 48px; }
+  .songs-group { margin-bottom: 0; }
+}
+
+@media (max-width: 900px) {
+  .songs-page { grid-template-columns: minmax(0, 40rem); }
+  .songs-head { position: static; margin-bottom: 40px; }
+  .songs-head h1 { font-size: min(13vw, 64px); }
+}
+
+@media (max-width: 600px) {
+  .songs-page { padding-top: 40px; }
+  .songs-search { padding-top: 10px; padding-bottom: 14px; }
+  .songs-group { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .songs-letter { font-size: 26px; }
+  .tune-title { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .songs-intro a, .songs-empty a, .songs-field input { transition: none; }
+}

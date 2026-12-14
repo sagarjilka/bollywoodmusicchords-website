@@ -1,4 +1,11 @@
 /* Bandish Live — site styles (web-redesign). Follows DESIGN.md in the app repo. */
+/* Stand-in faces sized to match the web fonts (widths measured in Chrome against Arial and Courier New), so text wraps
+   the same before and after the web fonts arrive and the hero copy doesn't jump when they swap in. The headline keeps
+   plain Times New Roman: its lines are set one per row, and a wider stand-in would break them. */
+@font-face { font-family: "Mukta fallback"; src: local("Arial"), local("ArialMT"); font-weight: 100 450; size-adjust: 92.8%; ascent-override: 121.8%; descent-override: 57.1%; line-gap-override: 0%; }
+@font-face { font-family: "Mukta fallback"; src: local("Arial"), local("ArialMT"); font-weight: 451 599; size-adjust: 94.6%; ascent-override: 119.5%; descent-override: 56%; line-gap-override: 0%; }
+@font-face { font-family: "Mukta fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 900; size-adjust: 91.2%; ascent-override: 123.9%; descent-override: 58.1%; line-gap-override: 0%; }
+@font-face { font-family: "Martian Mono fallback"; src: local("Courier New"), local("CourierNewPSMT"); size-adjust: 116.6%; ascent-override: 85.8%; descent-override: 17.2%; line-gap-override: 0%; }
 :root {
   --bg: #0b0807;
   --bg-2: #140d0b;
@@ -9,8 +16,8 @@
   --gold-hi: #f2cf86;
   --line: rgba(245, 236, 220, .16);
   --display: "Rozha One", "Times New Roman", serif;
-  --body: "Mukta", system-ui, sans-serif;
-  --mono: "Martian Mono", ui-monospace, monospace;
+  --body: "Mukta", "Mukta fallback", system-ui, sans-serif;
+  --mono: "Martian Mono", "Martian Mono fallback", ui-monospace, monospace;
   --edge: clamp(20px, 4.4vw, 64px);
   --ease-move: cubic-bezier(.65, 0, .35, 1);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
@@ -34,7 +41,9 @@ button { font: inherit; color: inherit; }
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100svh;
   display: grid; grid-template-rows: auto 1fr auto;
-  padding: 0 var(--edge) clamp(24px, 4vh, 44px);
+  /* Every vertical space in the hero follows the screen's height, so the headline, the button, the whole chord
+     strip and the features line fit on the first screen of a short laptop or a phone with its toolbars showing. */
+  padding: 0 var(--edge) clamp(14px, 3svh, 44px);
 }
 
 /* Depth: the guitar sits far back and faint; the keyboard is the lit subject. */
@@ -66,7 +75,7 @@ button { font: inherit; color: inherit; }
               linear-gradient(90deg, rgba(11, 8, 7, .22) 0%, rgba(11, 8, 7, .4) 36%, rgba(11, 8, 7, .05) 70%);
 }
 
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(10px, 3.2svh - 6px, 26px) 0; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 400 22px/1 var(--display); letter-spacing: .01em; min-height: 44px; }
 .mark { width: 21px; height: 28px; flex: none; color: var(--gold); }
 .mark-dot { fill: #d9442b; }
@@ -74,15 +83,24 @@ button { font: inherit; color: inherit; }
 .nav-links a { text-decoration: none; font-weight: 700; font-size: 15px; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; transition: color .15s; }
 .nav-links a:hover { color: var(--ink); }
 
-.hero-copy { align-self: center; max-width: 880px; padding: 1vh 0 3vh; }
-.hero h1 { font: 400 min(7.4vw, 11vh, 112px)/.92 var(--display); letter-spacing: -.012em; }
+.hero-copy { align-self: center; max-width: 880px; padding: clamp(4px, 1svh, 12px) 0 clamp(10px, 3svh, 32px); }
+.hero h1 { font: 400 min(7.4vw, 10.6svh, 112px)/.92 var(--display); letter-spacing: -.012em; }
 .hero h1 .l { display: block; }
 .hero h1 .gold { color: var(--gold); }
-.tagline { margin-top: 26px; max-width: 34ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--muted); }
+.tagline { margin-top: clamp(10px, 2.8svh, 26px); max-width: 34ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--muted); }
 .tagline span { display: block; }
 .tagline span:first-child { color: var(--ink); font-weight: 500; }
 .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 32px; }
+.hero .actions { gap: clamp(8px, 1.6svh, 14px); margin-top: clamp(14px, 3.6svh, 32px); }
 .trial { font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: balance; }
+/* A short laptop screen: the trial line sits beside the button instead of under it, so the chord strip stays on screen. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero .actions { flex-direction: row; align-items: center; gap: 22px; }
+  .hero .trial { max-width: 30ch; }
+}
+@media (min-width: 901px) and (max-height: 640px) {
+  .hero-copy { padding-bottom: 6px; }
+}
 
 /* Primary action: magnetic, with a liquid fill that follows the pointer. The label never moves out of focus. */
 .btn {
@@ -105,7 +123,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- The live chord strip: the one thing only we have ---------- */
 .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(11, 8, 7, .6), rgba(11, 8, 7, .85)); }
-.strip-head { display: flex; align-items: center; gap: 12px 18px; padding: 10px 0; }
+.strip-head { display: flex; align-items: center; gap: 12px 18px; padding: clamp(4px, 1.1svh, 10px) 0; }
 .strip-head .song { margin-right: auto; }
 .keycue { font: 500 15px/1.3 var(--body); color: var(--muted); }
 .song { font: 600 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -124,7 +142,7 @@ button { font: inherit; color: inherit; }
 .bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Each bar is four equal beat columns, as on a real chart: a chord or a dash sits on its beat,
    and a longer spelling (Bbm, C#m) never moves anything. */
-.bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 14px 14px 18px 18px; border-left: 1px solid var(--line); font: 700 min(2.3vw, 4.6vh, 34px)/1.15 var(--mono); letter-spacing: -.03em; white-space: nowrap; }
+.bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: clamp(8px, 1.6svh, 14px) 14px clamp(10px, 2svh, 18px) 18px; border-left: 1px solid var(--line); font: 700 min(2.3vw, 4.6svh, 34px)/1.15 var(--mono); letter-spacing: -.03em; white-space: nowrap; }
 .bar:first-child { border-left: 0; padding-left: 0; }
 .beat.dash { color: var(--soft); font-weight: 400; }
 /* A chord too long for its beat runs over the dash after it, and that dash hides (site.js fitBeats), in every key and width. */
@@ -132,7 +150,7 @@ button { font: inherit; color: inherit; }
 .chord { display: inline-block; transition: opacity .12s linear, filter .12s linear; }
 .chord.out { opacity: 0; filter: blur(6px); }
 
-.features { display: flex; flex-wrap: wrap; gap: 8px 30px; padding: 14px 0 0; list-style: none; padding-left: 0; font: 600 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.features { display: flex; flex-wrap: wrap; gap: 8px 30px; padding: clamp(8px, 1.6svh, 14px) 0 0; list-style: none; padding-left: 0; font: 600 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .features li { display: inline-flex; align-items: center; gap: 10px; }
 .features li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
@@ -167,6 +185,14 @@ button { font: inherit; color: inherit; }
 .step-text .share { color: var(--ink); background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat; }
 /* Plan facts: plain sentence case and readable. Caps stay for labels only. */
 .step-plan { font: 500 13px/1.45 var(--body); color: var(--muted); }
+/* A link in a step sits above the row's tap target (.step::after), with a 44 px tall hit area that doesn't move the text. */
+.step-plan a {
+  position: relative; z-index: 2;
+  color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.step-plan a::before { content: ""; position: absolute; inset: -7px -4px -18px; } /* 44 px tall, mostly into the space below */
+.step-plan a:hover { color: var(--gold-hi); }
+.step-plan a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
 
 /* The stage: the MD's phone, with bandmates' phones that fan out behind it in step 3. */
 /* --dev-h is the MD's phone height; the bandmates' phones are sized and placed from it and the stage's width. */
@@ -311,19 +337,24 @@ button { font: inherit; color: inherit; }
   .layer--keys { width: 100%; top: 0; bottom: 38%; -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 45%); mask-image: linear-gradient(0deg, transparent 0%, #000 45%); -webkit-mask-composite: source-over; mask-composite: add; }
   .layer--light { background: linear-gradient(0deg, var(--bg) 35%, rgba(11, 8, 7, .35) 75%, rgba(11, 8, 7, .1) 100%); }
   .layer--guitar { inset: 30% -20% 20% 10%; opacity: .14; }
-  .hero-copy { align-self: end; padding-top: 34vh; }
-  .hero h1 { font-size: min(13.5vw, 84px); }
-  .bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bar:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
-  .bar:nth-child(4) { border-top: 1px solid var(--line); }
-  .bar { font-size: clamp(18px, 5.6vw, 30px); padding-right: 8px; }
-  .strip-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "song song" "cue ctl"; gap: 2px 12px; padding-top: 14px; }
-  .strip-head .song { grid-area: song; }
-  .keycue { grid-area: cue; justify-self: end; text-align: right; text-wrap: balance; font-size: 14px; }
-  .keyctl { grid-area: ctl; gap: 6px; }
-  .keyname { width: 3.6ch; }
-  .hero-copy { padding-top: 28vh; }
+  /* The words sit at the foot of the photo. A tall phone gets more photo above the headline; a short one
+     (toolbars showing) gets less, so the chord strip and the features line still fit on the first screen. */
+  .hero-copy { position: relative; align-self: end; padding: clamp(8px, 2svh, 24px) 0 clamp(10px, 2.6svh, 28px); }
+  /* The copy carries its own shade, so wherever it lands on the photo (higher on a short phone, over the lit keys)
+     the words keep their contrast. It starts clear above the headline so the photo fades into it. */
+  .hero-copy::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: -56px; bottom: 0; left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge));
+    background: linear-gradient(180deg, rgba(11, 8, 7, 0), rgba(11, 8, 7, .55) 56px, rgba(11, 8, 7, .7));
+  }
+  /* Never smaller than a big headline, even on a short screen. */
+  .hero h1 { font-size: max(30px, min(13.5vw, 84px, calc(11svh - 30px))); }
+  /* A tablet keeps the four bars in one row, sized so an ordinary chord (Dm, Bb) keeps its dash. */
+  .bar { font-size: clamp(18px, 2.9vw, 26px); padding-right: 8px; }
   .btn { width: 100%; justify-content: center; }
+  /* The features in the body face: spaced capitals in mono leave one feature alone on a second row. */
+  .features { gap: 4px 24px; font: 500 15px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
+  .features li { gap: 8px; }
   .how { grid-template-columns: 1fr; min-height: auto; }
   .how h2 { font-size: min(11vw, 52px); }
   /* The three steps become one row of three, right above the phone; the chosen step's words sit under the row.
@@ -345,6 +376,56 @@ button { font: inherit; color: inherit; }
   /* The phone sits at the top of its stage; the space under it is where a bandmate's phone comes in, in step 3. */
   .stage { --dev-h: 580px; --dev-top: 0px; min-height: 664px; }
   .device { align-self: start; }
+}
+
+/* A phone turned sideways is too short for the headline and the strip together: the headline keeps its size
+   and the chord strip starts just below the first screen. */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 540px) {
+  .hero h1 { font-size: min(8vw, 56px); }
+  .hero .btn { width: auto; }
+}
+
+/* Narrow screens: the chorus as two rows of two bars, and the key control on its own row under the song name.
+   Four bars in one row only from 701px, where an ordinary chord still keeps clear of its dash. */
+@media (max-width: 700px) {
+  .bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bar:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .bar:nth-child(4) { border-top: 1px solid var(--line); }
+  .bar { font-size: clamp(18px, 5.6vw, 30px); }
+  .strip-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "song song" "cue ctl"; gap: 0 12px; padding: clamp(4px, 1.4svh - 2px, 14px) 0 clamp(2px, .6svh, 8px); }
+  .strip-head .song { grid-area: song; }
+  .keycue { grid-area: cue; justify-self: end; text-align: right; text-wrap: balance; }
+  .keyctl { grid-area: ctl; gap: 6px; }
+  .keyname { width: 3.6ch; }
+  /* Four short features, two to a row, in two even columns. */
+  .features { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 18px; }
+}
+
+/* Phones: tighter spacing so the headline, the strip and the features line share the first screen. */
+@media (max-width: 600px) {
+  .hero { padding-bottom: clamp(12px, 2.2svh, 32px); }
+  .nav { padding-block: clamp(8px, 3svh - 9px, 26px); }
+  .hero-copy { padding: clamp(4px, 4svh - 16px, 24px) 0 clamp(8px, 2svh - 2px, 24px); }
+  .hero .tagline { max-width: 40ch; margin-top: clamp(10px, 2svh, 22px); font-size: clamp(16px, 2.6svh, 18px); line-height: 1.4; }
+  .hero .actions { margin-top: clamp(12px, 2.4svh, 28px); gap: clamp(6px, 1.2svh, 12px); }
+  .hero .btn { min-height: clamp(48px, 7svh, 56px); }
+  .hero .trial { font-size: 15px; }
+  .bar { padding-top: clamp(6px, 1.2svh, 14px); padding-bottom: clamp(8px, 1.5svh, 18px); }
+  .keycue { font-size: 14px; }
+  .features { padding-top: clamp(6px, 1.4svh, 14px); }
+  .hero .tagline span { text-wrap: balance; }
+}
+/* A short phone (an SE with Safari's bars showing): the tagline's second sentence says what the features line under
+   the chords already says, so it steps aside and the strip and the features line stay on the first screen. */
+@media (max-width: 600px) and (max-height: 600px) and (orientation: portrait) {
+  .hero .tagline span:last-child { display: none; }
+  .hero h1 { font-size: max(30px, min(13.5vw, 84px, calc(11svh - 22px))); }
+}
+@media (max-width: 379px) {
+  .nav .brand { white-space: nowrap; }
+  /* Each feature on one line, two to a row, on a 320px screen. */
+  .features { gap: 2px 10px; font-size: 14px; }
+  .features li { gap: 6px; }
 }
 
 /* ---------- Plans ---------- */
