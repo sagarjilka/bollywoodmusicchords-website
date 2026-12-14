@@ -21,10 +21,43 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=15">
+  <link rel="stylesheet" href="site.css?v=26">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- A slim bar that comes back when you scroll up, so the menu is never a long way off. -->
+  <div class="minibar" data-minibar aria-hidden="true">
+    <a class="brand" href="#main" tabindex="-1"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+    <nav class="nav-links" aria-label="Main, compact">
+      <a href="#how" tabindex="-1">How it works</a>
+      <a href="#charts" tabindex="-1">My charts</a>
+      <a href="#plans" tabindex="-1">Plans</a>
+      <a href="#faq" tabindex="-1">FAQ</a>
+    </nav>
+    <a class="btn btn--small" href="https://apps.apple.com/app/id6822815407" tabindex="-1">Get the app</a>
+    <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" tabindex="-1">
+      <span class="menu-ico" aria-hidden="true"><i></i><i></i></span>Menu
+    </button>
+  </div>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-top">
+      <a class="brand" href="#main" data-menu-link><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+      <button type="button" class="menu-close" data-menu-close aria-label="Close menu"><span aria-hidden="true">×</span></button>
+    </div>
+    <nav class="menu-links" aria-label="Sections">
+      <a href="#how" data-menu-link>How it works</a>
+      <a href="#charts" data-menu-link>My charts</a>
+      <a href="#plans" data-menu-link>Plans</a>
+      <a href="#faq" data-menu-link>FAQ</a>
+    </nav>
+    <div class="menu-actions">
+      <a class="btn" href="https://apps.apple.com/app/id6822815407">Get it on the App Store</a>
+      <a class="link" href="#plans" data-menu-link>Start with 14 days of Premium free</a>
+    </div>
+    <p class="menu-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></p>
+  </dialog>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-h">
@@ -49,9 +82,13 @@
         <a class="brand" href="/" aria-label="Bandish Live home"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
         <nav class="nav-links" aria-label="Main">
           <a href="#how">How it works</a>
+          <a href="#charts">My charts</a>
           <a href="#plans">Plans</a>
           <a href="#faq">FAQ</a>
         </nav>
+        <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+          <span class="menu-ico" aria-hidden="true"><i></i><i></i></span>Menu
+        </button>
       </header>
 
       <div class="hero-copy">
@@ -161,6 +198,54 @@
         </div>
       </div>
     </section>
+    <section class="charts" id="charts" aria-labelledby="charts-h">
+      <div class="charts-head">
+        <h2 id="charts-h">Your own charts, typed in plain text</h2>
+        <p class="intro intro--wide">Got songs that aren't in the library, or your own arrangement? Write them in My charts on a computer, then play them from the app.</p>
+        <p class="try">Try it here: change the chords and watch the phone update.</p>
+      </div>
+
+      <div class="studio">
+        <div class="editor">
+          <div class="editor-bar" aria-hidden="true"><i></i><i></i><i></i><span>My charts · Your own song</span></div>
+          <label class="editor-in">
+            <span class="editor-label">Your own song, as you'd type it</span>
+            <textarea data-editor spellcheck="false" autocapitalize="off" autocomplete="off" rows="12" aria-describedby="editor-help">[Intro]
+| G - D - | Em - C - | x2
+
+[Verse 1]
+| G | Bm | C - D - | G |
+| Em - Am - | [note: keys only] C - D - | G - Em - | Am - D - |
+
+[Chorus]
+| C - D - | Bm - Em - | Am - D - | G |</textarea>
+          </label>
+          <p class="editor-help" id="editor-help"><code>[Verse 1]</code> starts a section · <code>| G - D - |</code> is a bar of four beats · one line is one row · <code>x2</code> repeats a line · <code>%</code> repeats the last bar · <code>[note: …]</code> and <code>[cue: …]</code> go inside a bar</p>
+        </div>
+
+        <div class="device device--studio" data-reveal role="region" aria-label="Your song in the app">
+          <div class="screen">
+            <div class="view">
+              <div class="app-top">
+                <p class="app-title">Your own song</p>
+                <div class="app-key"><button type="button" data-own-down aria-label="Key down">−</button><b data-own-key><span>G</span></b><button type="button" data-own-up aria-label="Key up">+</button></div>
+                <div class="meta"><p class="app-sub">My chart · edit it on a computer</p><p class="app-time">4/4</p></div>
+              </div>
+              <div class="app-chart preview" data-preview tabindex="0" aria-label="Your song's chart"></div>
+              <p class="visually-hidden" role="status" data-editor-status></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="charts-facts" role="list">
+        <li><b>Start from a PDF</b><span>Import a typed PDF chart of up to 8 pages and fix it up.</span></li>
+        <li><b>In the app at once</b><span>Saved charts appear in the app, ready for your sets and band sessions. Keep up to 300.</span></li>
+        <li><b>Share with your band</b><span>Share a chart by email with a bandmate who has the app, and it appears in theirs.</span></li>
+      </ul>
+      <p class="charts-plan step-plan">Your own charts with MD Solo and Premium · sharing and band sessions with Premium</p>
+    </section>
+
     <section class="plans" id="plans" aria-labelledby="plans-h">
       <h2 id="plans-h">Plans for every player</h2>
       <p class="plans-intro">Start free. UK prices. Plans are bought through the App Store, renew automatically and can be cancelled any time in your Apple ID settings. New accounts get 14 days of Premium free.</p>
@@ -237,6 +322,6 @@
   </footer>
 
 
-  <script src="site.js?v=15" defer></script>
+  <script src="site.js?v=27" defer></script>
 </body>
 </html>
