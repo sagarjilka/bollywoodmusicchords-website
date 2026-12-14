@@ -1,17 +1,14 @@
-# Bollywood Music Chords
+# Bandish Live (formerly Bollywood Music Chords)
 
-Public coming-soon website for:
+Public website for the Bandish Live app, published with GitHub Pages at:
 
 ```text
 https://bollywoodmusicchords.com
 ```
 
-This repository contains only the public landing page:
+- `index.html` + `home.css`: the home (landing) page
+- `privacy.html`, `terms.html`, `support.html` + `styles.css` + `legal.css`: the pages the app and the App Store listing link to (keep these URLs working)
+- `icon-512.png`, `icon-180.png`, `favicon-64.png`: the app icon for link previews and browser tabs
+- `CNAME`: the custom domain
 
-```text
-index.html
-styles.css
-CNAME
-```
-
-The private reviewer dashboard and PDF-to-JSON pipeline live in a separate private repository.
+The reviewer dashboard and the chart pipeline live in a separate private repository. Don't link to them from this public site.
