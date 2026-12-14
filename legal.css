@@ -1,115 +1,94 @@
-/* Long-form pages (privacy, terms, support). Uses the palette from styles.css. */
+/* Long-form pages (privacy, terms, support). Loaded after site.css and uses its tokens, brand mark and footer. */
+
+::selection { background: rgba(230, 189, 103, .32); color: var(--ink); }
+html { scroll-padding-top: 24px; }
+body { min-height: 100svh; display: flex; flex-direction: column; }
+
+/* ---------- Header: the brand, and a way back ---------- */
+.legal-nav { padding: 26px var(--edge); border-bottom: 1px solid var(--line); gap: 12px; }
+.legal-nav .brand { white-space: nowrap; }
+.back {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; white-space: nowrap; flex: none;
+  border: 1px solid rgba(245, 236, 220, .3); border-radius: 999px;
+  font: 700 15px/1 var(--body); color: var(--ink); text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.back svg { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease-out); }
+.back:hover { border-color: var(--gold); }
+.back:hover svg { transform: translateX(-3px); }
+
+/* ---------- The page: title on the left, the text on the right at about 68 characters a line (34em in Mukta) ---------- */
 .legal {
-  width: min(760px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 120px 0 72px;
-  line-height: 1.7;
-  color: var(--ink);
+  flex: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34em); column-gap: clamp(40px, 6vw, 112px);
+  align-items: start;
+  padding: clamp(56px, 9vh, 104px) var(--edge) clamp(72px, 11vh, 128px);
 }
+.legal-head { position: sticky; top: 40px; }
+.legal h1 { font: 400 clamp(48px, 5.6vw, 88px)/.95 var(--display); letter-spacing: -.012em; text-wrap: balance; }
+.updated { margin-top: 18px; color: var(--muted); font-size: 16px; }
 
-.legal h1 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  margin: 0 0 8px;
-}
-
-.legal .updated {
-  color: var(--muted);
-  margin: 0 0 32px;
-}
+.legal-body { min-width: 0; }
+.legal-body > :first-child { margin-top: 0; }
+.legal-body p, .legal-body li { color: var(--ink); text-wrap: pretty; }
+.legal-body p + p { margin-top: 14px; }
 
 .legal h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.4rem;
-  margin: 40px 0 8px;
-  color: var(--gold);
+  margin: 56px 0 14px; padding-top: 22px; border-top: 1px solid var(--line);
+  font: 400 clamp(28px, 2.4vw, 34px)/1.1 var(--display); letter-spacing: -.005em; color: var(--gold); text-wrap: balance;
 }
+.legal h3 { margin: 28px 0 6px; font: 700 20px/1.3 var(--body); text-wrap: balance; }
+.legal b, .legal strong { font-weight: 700; }
 
-.legal h3 {
-  font-size: 1.05rem;
-  margin: 24px 0 4px;
-}
+.legal ul { margin-top: 12px; padding-left: 0; list-style: none; display: grid; gap: 10px; }
+.legal ul li { position: relative; padding-left: 22px; }
+.legal ul li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.legal ul + p { margin-top: 16px; }
 
-.legal p,
-.legal li {
-  color: rgba(255, 248, 234, .88);
-}
+.legal-body a { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(230, 189, 103, .5); transition: text-decoration-color .15s; overflow-wrap: anywhere; }
+.legal-body a:hover { text-decoration-color: var(--gold); }
 
-.legal ul {
-  padding-left: 22px;
-}
+/* "In short": the plain summary, set apart as a lit panel. */
+.summary { padding: 22px 26px; border: 1px solid rgba(230, 189, 103, .32); border-radius: 14px; background: rgba(230, 189, 103, .06); }
+.summary p { font-size: 19px; line-height: 1.6; }
+.summary b { color: var(--gold); }
 
-.legal a {
-  color: var(--gold);
-}
+/* What we collect */
+.legal table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 16.5px; line-height: 1.55; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 14px 18px 14px 0; border-bottom: 1px solid var(--line); }
+.legal th:last-child, .legal td:last-child { padding-right: 0; }
+.legal th { font: 700 15px/1.3 var(--body); color: var(--gold); border-bottom-color: rgba(230, 189, 103, .4); }
+.legal td { width: 50%; }
+.legal td:last-child { color: var(--muted); }
+.legal td b { color: var(--ink); }
 
-.legal .summary {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px 20px;
-  margin: 0 0 24px;
-}
+[id] { scroll-margin-top: 24px; }
 
-.legal table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 12px 0;
-  font-size: .95rem;
-}
+/* ---------- Footer: the home page's, with the current page marked ---------- */
+.foot nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-.legal th,
-.legal td {
-  text-align: left;
-  vertical-align: top;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.legal th {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.legal-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  justify-content: center;
-  padding: 24px 16px 40px;
-  color: var(--muted);
-}
-
-.legal-footer a {
-  color: var(--muted);
+@media (max-width: 900px) {
+  .legal { grid-template-columns: minmax(0, 34em); }
+  .legal-head { position: static; margin-bottom: 40px; }
+  .legal h1 { font-size: min(13vw, 64px); }
+  .legal h2 { margin-top: 44px; }
 }
 
 @media (max-width: 600px) {
-  .legal {
-    padding-top: 96px;
-  }
+  .legal-nav { padding-top: 18px; padding-bottom: 18px; }
+  .legal-nav .brand { font-size: 20px; gap: 10px; }
+  .legal-nav .mark { width: 18px; height: 24px; }
+  .back { padding: 0 14px; gap: 8px; font-size: 14px; }
+  .summary { padding: 18px 20px; }
+  .summary p { font-size: 18px; }
+  .legal table, .legal thead, .legal tbody, .legal tr, .legal th, .legal td { display: block; }
+  .legal thead { display: none; }
+  .legal td { width: auto; padding: 0; border-bottom: 0; }
+  .legal td + td { margin-top: 6px; }
+  .legal tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .foot nav { flex-wrap: wrap; gap: 4px 24px; }
+}
 
-  .legal table,
-  .legal thead,
-  .legal tbody,
-  .legal tr,
-  .legal th,
-  .legal td {
-    display: block;
-  }
-
-  .legal thead {
-    display: none;
-  }
-
-  .legal td {
-    border-bottom: 0;
-    padding: 4px 0;
-  }
-
-  .legal tr {
-    border-bottom: 1px solid var(--line);
-    padding: 10px 0;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .back, .back svg, .legal-body a { transition: none; }
 }

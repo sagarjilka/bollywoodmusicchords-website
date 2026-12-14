@@ -1,95 +1,110 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Use | Bandish Live</title>
   <meta name="description" content="The terms for using the Bandish Live app, including the pilot and test versions.">
+  <meta name="theme-color" content="#0b0807">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,760&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="legal.css">
+  <!-- Same fonts as the home page, loaded without holding up the first paint. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="site.css?v=30">
+  <link rel="stylesheet" href="legal.css?v=3">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Bandish Live home">
-      <span class="brand-mark">सा</span>
-      <span>Bandish Live</span>
-    </a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav legal-nav">
+    <a class="brand" href="/"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
+    <a class="back" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>Back to home</a>
   </header>
 
-  <main class="legal">
-    <h1>Terms of Use</h1>
-    <p class="updated">Last updated: 13 December 2026</p>
-
-    <div class="summary">
-      <p><b>In short:</b> you're welcome to use our charts to practise, teach and perform. Please don't copy, share or republish them. Paid plans are bought through the App Store, renew automatically and can be cancelled any time in your Apple ID settings.</p>
+  <main class="legal" id="main">
+    <div class="legal-head">
+      <h1>Terms of Use</h1>
+      <p class="updated">Last updated: 13 December 2026</p>
     </div>
 
-    <h2>1. About these terms</h2>
-    <p>These terms apply to the Bandish Live app (formerly Bollywood Music Chords) and website (the "Service"), run by Sagar Jilka in the United Kingdom ("we", "us"). By using the Service, you agree to these terms. If you don't agree, please don't use it. Our <a href="privacy.html">Privacy Policy</a> explains how we handle your information.</p>
+    <div class="legal-body">
+      <div class="summary">
+        <p><b>In short:</b> you're welcome to use our charts to practise, teach and perform. Please don't copy, share or republish them. Paid plans are bought through the App Store, renew automatically and can be cancelled any time in your Apple ID settings.</p>
+      </div>
 
-    <h2>2. Plans and subscriptions</h2>
-    <ul>
-      <li><b>Free:</b> transpose, text size and 5 library charts a month.</li>
-      <li><b>Paid plans</b> (Pro, MD Solo and Premium) are bought in the app through Apple's App Store, monthly or yearly. The price is shown in the app before you buy, and payment is taken by Apple from your Apple ID.</li>
-      <li><b>Renewal:</b> subscriptions renew automatically at the end of each month or year unless you cancel at least 24 hours before the renewal date. You can manage or cancel your subscription in your Apple ID settings. If you cancel, you keep your plan until the end of the period you've paid for.</li>
-      <li><b>Refunds</b> are handled by Apple under its own policies (see <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>). This doesn't affect your legal rights as a consumer.</li>
-      <li><b>Free trial:</b> new accounts get 14 days of Premium free, with no payment details needed. When the trial ends you move to Free unless you choose a plan.</li>
-      <li><b>Premium and band size:</b> Premium lets you run band sessions and share sets and charts. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11. Bandmates join your sessions on their own account, which can be a Free one.</li>
-      <li><b>Changes:</b> we may change plans, features or prices. Price changes to an existing subscription follow Apple's rules, which include telling you in advance and asking for your agreement where required.</li>
-      <li>We may offer pilot testers free access or founding-member prices for as long as we choose to.</li>
-    </ul>
-    <p>Songs, charts and features may change over time, and the Service may sometimes be unavailable. If you send us ideas or suggestions, we can use them to improve the Service without owing you anything.</p>
+      <h2>1. About these terms</h2>
+      <p>These terms apply to the Bandish Live app (formerly Bollywood Music Chords) and website (the "Service"), run by Sagar Jilka in the United Kingdom ("we", "us"). By using the Service, you agree to these terms. If you don't agree, please don't use it. Our <a href="privacy.html">Privacy Policy</a> explains how we handle your information.</p>
 
-    <h2>3. Your account</h2>
-    <p>You must be at least 13 to use the Service. Keep your sign-in details to yourself; your account is for you only. Tell us straight away if you think someone else has used it.</p>
+      <h2>2. Plans and subscriptions</h2>
+      <ul>
+        <li><b>Free:</b> transpose, text size and 5 library charts a month.</li>
+        <li><b>Paid plans</b> (Pro, MD Solo and Premium) are bought in the app through Apple's App Store, monthly or yearly. The price is shown in the app before you buy, and payment is taken by Apple from your Apple ID.</li>
+        <li><b>Renewal:</b> subscriptions renew automatically at the end of each month or year unless you cancel at least 24 hours before the renewal date. You can manage or cancel your subscription in your Apple ID settings. If you cancel, you keep your plan until the end of the period you've paid for.</li>
+        <li><b>Refunds</b> are handled by Apple under its own policies (see <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>). This doesn't affect your legal rights as a consumer.</li>
+        <li><b>Free trial:</b> new accounts get 14 days of Premium free, with no payment details needed. When the trial ends you move to Free unless you choose a plan.</li>
+        <li><b>Premium and band size:</b> Premium lets you run band sessions and share sets and charts. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11. Bandmates join your sessions on their own account, which can be a Free one.</li>
+        <li><b>Changes:</b> we may change plans, features or prices. Price changes to an existing subscription follow Apple's rules, which include telling you in advance and asking for your agreement where required.</li>
+        <li>We may offer pilot testers free access or founding-member prices for as long as we choose to.</li>
+      </ul>
+      <p>Songs, charts and features may change over time, and the Service may sometimes be unavailable. If you send us ideas or suggestions, we can use them to improve the Service without owing you anything.</p>
 
-    <h2>4. Our charts and what you can do with them</h2>
-    <p>The chord charts, arrangements, layouts and software in the Service are created by us and our contributors and are protected by copyright. The underlying songs, melodies and lyrics belong to their composers, lyricists and publishers. We don't claim ownership of them.</p>
-    <p>While you have access, you may view the charts in the app for your own practice, teaching and performance, including playing from them at gigs and rehearsals.</p>
-    <p>You must not:</p>
-    <ul>
-      <li>copy, screenshot, record, print, export or download charts, except where the app offers it to you;</li>
-      <li>share, sell, publish or upload charts or other content from the Service anywhere else;</li>
-      <li>use automated tools to collect content from the Service, or use it to build a competing service or train software;</li>
-      <li>try to get around our content protection, watermarks or security, or reverse engineer the app;</li>
-      <li>share your account or let others use it.</li>
-    </ul>
+      <h2>3. Your account</h2>
+      <p>You must be at least 13 to use the Service. Keep your sign-in details to yourself; your account is for you only. Tell us straight away if you think someone else has used it.</p>
 
-    <h2>5. Accuracy</h2>
-    <p>We work hard to make the charts accurate, but they are arrangements made by musicians and may differ from the original recordings or contain errors. If you spot a mistake, please tell us.</p>
-    <p><b>Your own versions and suggestions.</b> You can change chords and add notes in your own copy of a chart. Your copy is private to you, and our charts stay as they are. If you send us a suggested correction, you agree that we may use it to change our charts for everyone, without payment or credit. We decide which suggestions to accept.</p>
+      <h2>4. Our charts and what you can do with them</h2>
+      <p>The chord charts, arrangements, layouts and software in the Service are created by us and our contributors and are protected by copyright. The underlying songs, melodies and lyrics belong to their composers, lyricists and publishers. We don't claim ownership of them.</p>
+      <p>While you have access, you may view the charts in the app for your own practice, teaching and performance, including playing from them at gigs and rehearsals.</p>
+      <p>You must not:</p>
+      <ul>
+        <li>copy, screenshot, record, print, export or download charts, except where the app offers it to you;</li>
+        <li>share, sell, publish or upload charts or other content from the Service anywhere else;</li>
+        <li>use automated tools to collect content from the Service, or use it to build a competing service or train software;</li>
+        <li>try to get around our content protection, watermarks or security, or reverse engineer the app;</li>
+        <li>share your account or let others use it.</li>
+      </ul>
 
-    <p><b>Charts you write.</b> You can write or import your own charts on the My charts pages and use them in the app. They stay yours, and you give us permission to store them and show them to you and to players in band sessions you run. You're responsible for what you upload: only add charts you have the right to use, and type chords and short cues rather than full song lyrics. If someone tells us a chart breaks their rights, or a chart breaks these terms, we may remove it. To report a chart, email <a href="mailto:sagarjilka@gmail.com">sagarjilka@gmail.com</a>.</p>
-    <p>My charts is part of MD Solo and Premium. You write and import your own charts on a computer, then play them from the app.</p>
+      <h2>5. Accuracy</h2>
+      <p>We work hard to make the charts accurate, but they are arrangements made by musicians and may differ from the original recordings or contain errors. If you spot a mistake, please tell us.</p>
+      <p><b>Your own versions and suggestions.</b> You can change chords and add notes in your own copy of a chart. Your copy is private to you, and our charts stay as they are. If you send us a suggested correction, you agree that we may use it to change our charts for everyone, without payment or credit. We decide which suggestions to accept.</p>
 
-    <h2>6. Ending your access</h2>
-    <p>You can stop using the Service and delete your account at any time (see <a href="support.html#delete-account">Support</a>). We may suspend or end your access if you break these terms, or if we need to for legal or security reasons. If we ever close the Service, we'll give you reasonable notice.</p>
+      <p><b>Charts you write.</b> You can write or import your own charts on the My charts pages and use them in the app. They stay yours, and you give us permission to store them and show them to you and to players in band sessions you run. You're responsible for what you upload: only add charts you have the right to use, and type chords and short cues rather than full song lyrics. If someone tells us a chart breaks their rights, or a chart breaks these terms, we may remove it. To report a chart, email <a href="mailto:sagarjilka@gmail.com">sagarjilka@gmail.com</a>.</p>
+      <p>My charts is part of MD Solo and Premium. You write and import your own charts on a computer, then play them from the app.</p>
 
-    <h2>7. Our responsibility to you</h2>
-    <p>The Service is provided "as is". As far as the law allows, we don't promise that it will be error-free, always available or suitable for a particular purpose. We aren't responsible for losses we couldn't reasonably have foreseen, or for business losses.</p>
-    <p>Nothing in these terms limits our responsibility for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit. If you are a consumer, you also have legal rights that these terms don't affect.</p>
+      <h2>6. Ending your access</h2>
+      <p>You can stop using the Service and delete your account at any time (see <a href="support.html#delete-account">Support</a>). We may suspend or end your access if you break these terms, or if we need to for legal or security reasons. If we ever close the Service, we'll give you reasonable notice.</p>
 
-    <h2>8. App stores</h2>
-    <p>If you get the app through Apple or Google, their terms also apply to your use of their stores, payments and testing services. These terms are between you and us, not Apple or Google, and we, not they, are responsible for the app and its content. Apple and its subsidiaries may enforce these terms against you as third-party beneficiaries.</p>
+      <h2>7. Our responsibility to you</h2>
+      <p>The Service is provided "as is". As far as the law allows, we don't promise that it will be error-free, always available or suitable for a particular purpose. We aren't responsible for losses we couldn't reasonably have foreseen, or for business losses.</p>
+      <p>Nothing in these terms limits our responsibility for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit. If you are a consumer, you also have legal rights that these terms don't affect.</p>
 
-    <h2>9. Changes</h2>
-    <p>We may update these terms, for example when we change our plans or features. We'll update the date at the top and tell you in the app or by email about important changes. If you keep using the Service after a change, the new terms apply.</p>
+      <h2>8. App stores</h2>
+      <p>If you get the app through Apple or Google, their terms also apply to your use of their stores, payments and testing services. These terms are between you and us, not Apple or Google, and we, not they, are responsible for the app and its content. Apple and its subsidiaries may enforce these terms against you as third-party beneficiaries.</p>
 
-    <h2>10. Law</h2>
-    <p>These terms are governed by the law of England and Wales, and disputes will be dealt with by its courts. If you live in Scotland or Northern Ireland, you can also bring proceedings in your local courts.</p>
+      <h2>9. Changes</h2>
+      <p>We may update these terms, for example when we change our plans or features. We'll update the date at the top and tell you in the app or by email about important changes. If you keep using the Service after a change, the new terms apply.</p>
 
-    <h2>11. Contact</h2>
-    <p>Questions about these terms: <a href="mailto:sagarjilka@gmail.com">sagarjilka@gmail.com</a>.</p>
+      <h2>10. Law</h2>
+      <p>These terms are governed by the law of England and Wales, and disputes will be dealt with by its courts. If you live in Scotland or Northern Ireland, you can also bring proceedings in your local courts.</p>
+
+      <h2>11. Contact</h2>
+      <p>Questions about these terms: <a href="mailto:sagarjilka@gmail.com">sagarjilka@gmail.com</a>.</p>
+    </div>
   </main>
 
-  <footer class="legal-footer">
-    <a href="/">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="support.html">Support</a>
+  <footer class="foot">
+    <div class="foot-row">
+      <a class="brand" href="/"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html" aria-current="page">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+    <p class="credits">© 2026 Bandish Live (formerly Bollywood Music Chords).</p>
   </footer>
 </body>
 </html>

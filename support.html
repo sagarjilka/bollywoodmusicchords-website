@@ -1,60 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support | Bandish Live</title>
   <meta name="description" content="Help with the Bandish Live app: contact us, report a chart mistake or delete your account.">
+  <meta name="theme-color" content="#0b0807">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,760&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="legal.css">
+  <!-- Same fonts as the home page, loaded without holding up the first paint. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="site.css?v=30">
+  <link rel="stylesheet" href="legal.css?v=3">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Bandish Live home">
-      <span class="brand-mark">सा</span>
-      <span>Bandish Live</span>
-    </a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav legal-nav">
+    <a class="brand" href="/"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
+    <a class="back" href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>Back to home</a>
   </header>
 
-  <main class="legal">
-    <h1>Support</h1>
-    <p class="updated">We usually reply within two working days.</p>
+  <main class="legal" id="main">
+    <div class="legal-head">
+      <h1>Support</h1>
+      <p class="updated">We usually reply within two working days.</p>
+    </div>
 
-    <h2>Contact us</h2>
-    <p>Email <a href="mailto:sagarjilka@gmail.com?subject=Bandish%20Live%20support">sagarjilka@gmail.com</a> with your question. If something isn't working, include your phone model and what you were doing when it happened.</p>
-    <p>Testing through TestFlight? You can also send feedback, with a screenshot, straight from the TestFlight app.</p>
+    <div class="legal-body">
+      <h2>Contact us</h2>
+      <p>Email <a href="mailto:sagarjilka@gmail.com?subject=Bandish%20Live%20support">sagarjilka@gmail.com</a> with your question. If something isn't working, include your phone model and what you were doing when it happened.</p>
 
-    <h2>Spotted a mistake in a chart?</h2>
-    <p>Tell us the song, the bar number (shown at the top of each bar) and what you think it should be. Every chart is checked by musicians, and we fix reported mistakes quickly.</p>
+      <h2>Spotted a mistake in a chart?</h2>
+      <p>Tell us the song, the bar number (shown at the top of each bar) and what you think it should be. Every chart is checked by musicians, and we fix reported mistakes quickly.</p>
 
-    <h2>Common questions</h2>
-    <h3>Why can't I take a screenshot of a chart?</h3>
-    <p>Screenshots are blocked on chart screens to protect the work of the musicians who write the charts. You can still play from the app on stage or in rehearsal.</p>
-    <h3>Can I change the key?</h3>
-    <p>Yes. Use the transpose buttons on any chart to move it up or down, and every chord changes with it.</p>
-    <h3>A song I want isn't there.</h3>
-    <p>Email us the song and film. We add songs regularly, and your requests help us decide what to chart next.</p>
+      <h2>Common questions</h2>
+      <h3>Why can't I take a screenshot of a chart?</h3>
+      <p>Screenshots are blocked on chart screens to protect the work of the musicians who write the charts. You can still play from the app on stage or in rehearsal.</p>
+      <h3>Can I change the key?</h3>
+      <p>Yes. Use the transpose buttons on any chart to move it up or down, and every chord changes with it.</p>
+      <h3>A song I want isn't there.</h3>
+      <p>Email us the song and film. We add songs regularly, and your requests help us decide what to chart next.</p>
 
-    <h3>How do I cancel my plan?</h3>
-    <p>Plans are bought through the App Store. Open <b>Settings</b> on your iPhone or iPad, tap your name, then <b>Subscriptions</b>, and choose Bandish Live. If you cancel, you keep your plan until the end of the period you've paid for.</p>
-    <h3>I've paid but the app still shows Free.</h3>
-    <p>In the app, tap <b>Account</b> at the bottom of the home screen, then <b>Restore purchases</b>, signed in to the same Apple ID you paid with. If that doesn't fix it, email us with the date you subscribed.</p>
-    <h3>Do my bandmates need to pay to join a band session?</h3>
-    <p>No. Only the person running the session needs Premium. Bandmates join with the 6-character code on their own account, even a Free one. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11.</p>
-    <h2 id="delete-account">Delete your account</h2>
-    <p>In the app, tap <strong>Account</strong> at the bottom of the home screen, then <strong>Delete my account</strong>, and enter your password. Your account is deleted straight away.</p>
-    <p>Can't sign in? Email <a href="mailto:sagarjilka@gmail.com?subject=Delete%20my%20Bandish%20Live%20account">sagarjilka@gmail.com</a> from the email address on your account, with the subject "Delete my account", and we'll delete it within 30 days.</p>
-    <p>We delete your name, email address, sign-in details and app activity. We may keep a record that the account was deleted, and anything the law requires us to keep, for as short a time as possible. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+      <h3>How do I cancel my plan?</h3>
+      <p>Plans are bought through the App Store. Open <b>Settings</b> on your iPhone or iPad, tap your name, then <b>Subscriptions</b>, and choose Bandish Live. If you cancel, you keep your plan until the end of the period you've paid for.</p>
+      <h3>I've paid but the app still shows Free.</h3>
+      <p>In the app, tap <b>Account</b> at the bottom of the home screen, then <b>Restore purchases</b>, signed in to the same Apple ID you paid with. If that doesn't fix it, email us with the date you subscribed.</p>
+      <h3>Do my bandmates need to pay to join a band session?</h3>
+      <p>No. Only the person running the session needs Premium. Bandmates join with the 6-character code on their own account, even a Free one. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11.</p>
+      <h2 id="delete-account">Delete your account</h2>
+      <p>In the app, tap <strong>Account</strong> at the bottom of the home screen, then <strong>Delete my account</strong>, and enter your password. Your account is deleted straight away.</p>
+      <p>Can't sign in? Email <a href="mailto:sagarjilka@gmail.com?subject=Delete%20my%20Bandish%20Live%20account">sagarjilka@gmail.com</a> from the email address on your account, with the subject "Delete my account", and we'll delete it within 30 days.</p>
+      <p>We delete your name, email address, sign-in details and app activity. We may keep a record that the account was deleted, and anything the law requires us to keep, for as short a time as possible. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+    </div>
   </main>
 
-  <footer class="legal-footer">
-    <a href="/">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    <a href="support.html">Support</a>
+  <footer class="foot">
+    <div class="foot-row">
+      <a class="brand" href="/"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+    </div>
+    <p class="credits">© 2026 Bandish Live (formerly Bollywood Music Chords).</p>
   </footer>
 </body>
 </html>

@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bandish Live: pro Bollywood chord sheets for live bands</title>
-  <meta name="description" content="Pro Bollywood chord sheets, written and checked by working musicians. Any key in one tap, every set on your phone, and the whole band on the same bar. iPhone and iPad.">
+  <title>Bandish Live: pro Bollywood chord charts for live bands</title>
+  <meta name="description" content="Pro Bollywood chord charts, written and checked by working musicians. Any key in one tap, every set on your phone, and the whole band on the same bar. iPhone and iPad.">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <meta property="og:title" content="Bandish Live: pro Bollywood chord sheets">
+  <meta property="og:title" content="Bandish Live: pro Bollywood chord charts">
   <meta property="og:description" content="Written and checked by working musicians. Any key in one tap. The whole band on the same bar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bollywoodmusicchords.com/">
   <meta property="og:site_name" content="Bandish Live">
-  <meta property="og:image" content="https://bollywoodmusicchords.com/icon-512.png">
-  <meta property="og:image:alt" content="The Bandish Live icon: a gold सा in a gold ring on black">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://bollywoodmusicchords.com/share.jpg">
+  <meta property="og:image:alt" content="Bandish Live. Pro chord charts, band in sync.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0807">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="preload" as="image" type="image/avif" href="img/keys-1280.avif" imagesrcset="img/keys-800.avif 800w, img/keys-1280.avif 1280w, img/keys-1920.avif 1920w" imagesizes="(max-width: 900px) 100vw, 62vw" fetchpriority="high">
@@ -24,29 +27,32 @@
   <!-- Fonts load without holding up the first paint; text shows in a fallback face for a moment if they're slow. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="site.css?v=28">
+  <link rel="stylesheet" href="site.css?v=30">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- A slim bar that comes back when you scroll up, so the menu is never a long way off. -->
   <div class="minibar" data-minibar aria-hidden="true">
-    <a class="brand" href="#main" tabindex="-1"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+    <a class="brand" href="#main" tabindex="-1"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg><span class="brand-name">Bandish Live</span></a>
     <nav class="nav-links" aria-label="Main, compact">
       <a href="#how" tabindex="-1">How it works</a>
       <a href="#charts" tabindex="-1">My charts</a>
       <a href="#plans" tabindex="-1">Plans</a>
       <a href="#faq" tabindex="-1">FAQ</a>
     </nav>
-    <a class="btn btn--small" href="https://apps.apple.com/app/id6822815407" tabindex="-1">Get the app</a>
-    <button type="button" class="menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" tabindex="-1">
-      <span class="menu-ico" aria-hidden="true"><i></i><i></i></span>Menu
+    <a class="btn btn--small" href="https://apps.apple.com/app/id6822815407" aria-label="Get it on the App Store" tabindex="-1">
+      <svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+      <span class="btn-long">Get it on the App Store</span><span class="btn-short">App Store</span>
+    </a>
+    <button type="button" class="menu-btn menu-btn--icon" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Menu" tabindex="-1">
+      <span class="menu-ico" aria-hidden="true"><i></i><i></i></span>
     </button>
   </div>
 
   <dialog class="menu" id="menu" aria-label="Menu">
     <div class="menu-top">
-      <a class="brand" href="#main" data-menu-link><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+      <a class="brand" href="#main" data-menu-link><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
       <button type="button" class="menu-close" data-menu-close aria-label="Close menu"><span aria-hidden="true">×</span></button>
     </div>
     <nav class="menu-links" aria-label="Sections">
@@ -56,8 +62,11 @@
       <a href="#faq" data-menu-link>FAQ</a>
     </nav>
     <div class="menu-actions">
-      <a class="btn" href="https://apps.apple.com/app/id6822815407">Get it on the App Store</a>
-      <a class="link" href="#plans" data-menu-link>Start with 14 days of Premium free</a>
+      <a class="btn" href="https://apps.apple.com/app/id6822815407">
+        <svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+        Get it on the App Store
+      </a>
+      <p class="trial">Free to download · new accounts start with 14 days of Premium</p>
     </div>
     <p class="menu-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></p>
   </dialog>
@@ -69,7 +78,7 @@
         <picture>
           <source type="image/avif" srcset="img/guitar-800.avif 800w, img/guitar-1600.avif 1600w" sizes="70vw">
           <source type="image/webp" srcset="img/guitar-800.webp 800w, img/guitar-1600.webp 1600w" sizes="70vw">
-          <img src="img/guitar-1280.jpg" alt="" width="1280" height="853" decoding="async">
+          <img src="img/guitar-1280.jpg" alt="" width="1280" height="853" decoding="async" fetchpriority="low">
         </picture>
       </div>
       <div class="layer layer--keys" data-depth="10">
@@ -82,7 +91,7 @@
       <div class="layer layer--light" aria-hidden="true"></div>
 
       <header class="nav">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+        <a class="brand" href="/"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
         <nav class="nav-links" aria-label="Main">
           <a href="#how">How it works</a>
           <a href="#charts">My charts</a>
@@ -95,7 +104,7 @@
       </header>
 
       <div class="hero-copy">
-        <h1 id="hero-h"><span class="l">Pro Bollywood</span><span class="l gold">chord sheets.</span><span class="l">Gig ready.</span></h1>
+        <h1 id="hero-h"><span class="l">Pro Bollywood</span><span class="l gold">chord charts.</span><span class="l">Gig ready.</span></h1>
         <p class="tagline">
           <span>Written and checked by working musicians.</span>
           <span>Any key in one tap. Every set on your phone, signal or not. The whole band on the same bar.</span>
@@ -105,14 +114,16 @@
             <svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
             Get it on the App Store
           </a>
-          <a class="link" href="#plans">Start with 14 days of Premium free</a>
+          <p class="trial">Free to download · new accounts start with 14 days of Premium</p>
         </div>
       </div>
 
       <div class="strip" data-strip data-key="Dm" aria-labelledby="strip-h">
         <div class="strip-head">
-          <p class="song" id="strip-h"><b>Bulleya</b> · Chorus<span class="extra"> · try a key</span></p>
+          <p class="song" id="strip-h"><b>Bulleya</b> · Chorus</p>
+          <p class="keycue">Tap + to change key</p>
           <div class="keyctl" role="group" aria-label="Change key">
+            <span class="keylabel" aria-hidden="true">Key</span>
             <button type="button" data-down aria-label="Key down a semitone">−</button>
             <span class="keyname" aria-hidden="true"><span>Dm</span></span>
             <button type="button" data-up aria-label="Key up a semitone">+</button>
@@ -137,38 +148,39 @@
     <section class="how" id="how" aria-labelledby="how-h">
       <div class="how-copy">
         <h2 id="how-h">From setlist to stage</h2>
-        <p class="intro">Three steps before a gig. Point at a step to see it in the app.</p>
+        <p class="intro">Three steps before a gig. Tap a step to see it in the app.</p>
         <p class="visually-hidden" data-step-live aria-live="polite"></p>
         <ol class="steps" role="list">
+          <!-- The button holds only the number and title (its name); the row around it is clickable too. -->
           <li>
-            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-current="false">
-              <span class="num" id="sn-1">1</span>
-              <span class="step-body">
-                <span class="step-title" id="st-1">Find the song</span>
-                <span class="step-text" id="sd-1">Create a setlist from our growing catalogue, with new songs added regularly. Search each song and open a chart checked bar by bar by pro-musicians.</span>
-                <span class="step-plan">85 songs so far · Free for 5 charts a month</span>
-              </span>
+            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-pressed="false" aria-describedby="sd-1">
+              <span class="num">1</span>
+              <span class="step-title">Find the song</span>
             </button>
+            <div class="step-more">
+              <p class="step-text" id="sd-1">Search our growing catalogue, with new songs added regularly, and open a chart checked bar by bar by working musicians.</p>
+              <p class="step-plan">Browse the full song list in the free app · Free for 5 charts a month</p>
+            </div>
           </li>
           <li>
-            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-current="true">
-              <span class="num" id="sn-2">2</span>
-              <span class="step-body">
-                <span class="step-title" id="st-2">Make it yours</span>
-                <span class="step-text" id="sd-2">Soundcheck: the singer wants it a key lower. One tap transposes every chord in the new key. Size the text, then add your own changes and notes.</span>
-                <span class="step-plan">Key and text size free · your own changes with Pro</span>
-              </span>
+            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-pressed="true" aria-describedby="sd-2">
+              <span class="num">2</span>
+              <span class="step-title">Make it yours</span>
             </button>
+            <div class="step-more">
+              <p class="step-text" id="sd-2">Soundcheck: the singer wants it a key lower. One tap transposes every chord in the new key. Size the text, then add your own changes and notes.</p>
+              <p class="step-plan">Key and text size free · your own changes with Pro</p>
+            </div>
           </li>
           <li>
-            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-current="false">
-              <span class="num" id="sn-3">3</span>
-              <span class="step-body">
-                <span class="step-title" id="st-3">Save and share the set</span>
-                <span class="step-text" id="sd-3">The night before, put the songs in running order, each in its own key. <span class="share">Share the set with your band.</span> The whole set is saved on your phone, so it opens with no signal.</span>
-                <span class="step-plan">Sets with MD Solo · sharing and band sessions with Premium</span>
-              </span>
+            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-pressed="false" aria-describedby="sd-3">
+              <span class="num">3</span>
+              <span class="step-title">Save and share the set</span>
             </button>
+            <div class="step-more">
+              <p class="step-text" id="sd-3">The night before, put the songs in running order, each in its own key. <span class="share">Share the set with your band.</span> The whole set is saved on your phone, so it opens with no signal.</p>
+              <p class="step-plan">Sets with MD Solo · sharing and band sessions with Premium</p>
+            </div>
           </li>
         </ol>
       </div>
@@ -181,7 +193,7 @@
         <div class="device" id="demo-phone" role="region" aria-label="The Bandish Live app">
           <div class="screen">
             <div class="view view--library" data-view="library" hidden>
-              <p class="lib-title">Songs <span>85</span></p>
+              <p class="lib-title">Songs</p>
               <p class="lib-search">Search songs, films, singers</p>
               <div class="lib-list"><ul data-library></ul></div>
             </div>
@@ -210,7 +222,13 @@
 
       <div class="studio">
         <div class="editor">
-          <div class="editor-bar" aria-hidden="true"><i></i><i></i><i></i><span>My charts · Your own song</span></div>
+          <!-- The top of a chart in My charts: its title, its key and whether it's saved. -->
+          <div class="editor-bar">
+            <span class="eb-where">My charts</span>
+            <b class="eb-title">Your own song</b>
+            <span class="eb-key">Key <b data-own-home>G</b></span>
+            <span class="eb-state" data-save-state>Saved</span>
+          </div>
           <label class="editor-in">
             <span class="editor-label">Your own song, as you'd type it</span>
             <textarea data-editor spellcheck="false" autocapitalize="off" autocomplete="off" rows="12" aria-describedby="editor-help">[Intro]
@@ -223,6 +241,10 @@
 [Chorus]
 | C - D - | Bm - Em - | Am - D - | G |</textarea>
           </label>
+          <div class="editor-foot">
+            <div class="editor-status" role="status" data-editor-status></div>
+            <button type="button" class="text-btn" data-reset>Reset example</button>
+          </div>
           <p class="editor-help" id="editor-help"><code>[Verse 1]</code> starts a section · <code>| G - D - |</code> is a bar of four beats · one line is one row · <code>x2</code> repeats a line · <code>%</code> repeats the last bar · <code>[note: …]</code> and <code>[cue: …]</code> go inside a bar</p>
         </div>
 
@@ -235,7 +257,6 @@
                 <div class="meta"><p class="app-sub">My chart · edit it on a computer</p><p class="app-time">4/4</p></div>
               </div>
               <div class="app-chart preview" data-preview tabindex="0" aria-label="Your song's chart"></div>
-              <p class="visually-hidden" role="status" data-editor-status></p>
             </div>
           </div>
         </div>
@@ -255,29 +276,41 @@
       <div class="plan-grid">
         <article class="plan">
           <h3>Free</h3>
+          <p class="for">For trying it out</p>
           <p class="price">£0</p>
           <p class="what">Transpose, text size and 5 charts a month.</p>
         </article>
         <article class="plan">
           <h3>Pro</h3>
+          <p class="for">For players reading charts</p>
           <p class="price">£8.99<span>/month</span></p>
           <p class="alt">or £79 a year</p>
           <p class="what">Every chart, plus your own changes and notes.</p>
         </article>
         <article class="plan">
           <h3>MD Solo</h3>
+          <p class="for">For the musical director (MD) who runs the set</p>
           <p class="price">£27.99<span>/month</span></p>
           <p class="alt">or £239 a year</p>
           <p class="what">Everything in Pro, plus sets and your own charts.</p>
         </article>
         <article class="plan plan--band">
           <h3>Premium</h3>
+          <p class="for">For the MD and the band</p>
+          <h4 class="tier">Premium 6</h4>
           <p class="price">£35<span>/month</span></p>
           <p class="alt">or £299 a year · you plus up to 5 bandmates</p>
-          <p class="price price--2">£49<span>/month</span></p>
+          <h4 class="tier tier--2">Premium 12</h4>
+          <p class="price">£49<span>/month</span></p>
           <p class="alt">or £419 a year · you plus up to 11 bandmates</p>
           <p class="what">Everything, plus band sessions and sharing sets and charts. Bandmates join free.</p>
         </article>
+      </div>
+      <div class="plans-cta">
+        <a class="btn" href="https://apps.apple.com/app/id6822815407" data-magnetic>
+          <svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          Get it on the App Store
+        </a>
       </div>
     </section>
 
@@ -308,13 +341,25 @@
           <summary>How do I cancel?</summary>
           <p>Plans are bought through the App Store and renew automatically. You can cancel any time in your Apple ID settings.</p>
         </details>
+        <p class="faq-more">Something else? <a href="support.html">Email us</a> and we'll get back to you.</p>
+      </div>
+    </section>
+
+    <section class="closer" aria-labelledby="closer-h">
+      <h2 id="closer-h">Your next gig, on one screen.</h2>
+      <div class="actions">
+        <a class="btn" href="https://apps.apple.com/app/id6822815407" data-magnetic>
+          <svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          Get it on the App Store
+        </a>
+        <p class="trial">Free to download · new accounts start with 14 days of Premium</p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="foot-row">
-      <a class="brand" href="/"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+      <a class="brand" href="/"><svg class="mark" viewBox="14 0 76 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19,7 L34,3 V43 C45,33 60,30 71,36 C83,43 86,58 78,70 C68,85 48,93 19,97 Z M34,53 V82 C48,77 59,70 63,60 C66,51 63,43.5 56,42 C48,40.5 40,46 34,53 Z"/><circle class="mark-dot" cx="75" cy="15" r="10"/></svg>Bandish Live</a>
       <nav aria-label="Legal">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
@@ -325,6 +370,6 @@
   </footer>
 
 
-  <script src="site.js?v=28" defer></script>
+  <script src="site.js?v=29" defer></script>
 </body>
 </html>
