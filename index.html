@@ -1,240 +1,93 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bandish Live: chord charts for live Bollywood bands</title>
-  <meta name="description" content="Pro chord charts for wedding, sangeet and Bollywood bands. Any key in one tap, sets for every gig, and the whole band in sync. iPhone and iPad.">
-  <meta property="og:title" content="Bandish Live: chord charts for live Bollywood bands">
-  <meta property="og:description" content="Great charts, ready to play. Or make your own and share with the band.">
+  <title>Bandish Live: pro Bollywood chord sheets for live bands</title>
+  <meta name="description" content="Pro Bollywood chord sheets, written and checked by working musicians. Any key in one tap, every set on your phone, and the whole band on the same bar. iPhone and iPad.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta property="og:title" content="Bandish Live: pro Bollywood chord sheets">
+  <meta property="og:description" content="Written and checked by working musicians. Any key in one tap. The whole band on the same bar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bollywoodmusicchords.com/">
   <meta property="og:site_name" content="Bandish Live">
   <meta property="og:image" content="https://bollywoodmusicchords.com/icon-512.png">
   <meta property="og:image:alt" content="The Bandish Live icon: a gold सा in a gold ring on black">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0b0d0f">
+  <meta name="theme-color" content="#0b0807">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,760&family=Manrope:wght@400;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <a class="brand" href="#main" aria-label="Bandish Live home">
-      <span class="mark" aria-hidden="true">सा</span>
-      <span class="brand-name">Bandish Live</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#session">Band sessions</a>
-      <a href="#plans">Plans</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-small" href="https://apps.apple.com/app/id6822815407">App Store</a>
-  </header>
-
   <main id="main">
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-h">
+      <!-- Stand-in photographs from Wikimedia Commons until we shoot our own (see the footer credit). -->
+      <div class="layer layer--guitar" data-depth="22" aria-hidden="true">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Close-up_Acoustic_Guitar.jpg/1920px-Close-up_Acoustic_Guitar.jpg" alt="" decoding="async" fetchpriority="low">
+      </div>
+      <div class="layer layer--keys" data-depth="10">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Clavia_Nord_Stage_-_center_angled_left_%28September_2015_by_Skitterphoto%29_Synthesizer-908298.jpg/1920px-Clavia_Nord_Stage_-_center_angled_left_%28September_2015_by_Skitterphoto%29_Synthesizer-908298.jpg"
+             alt="A stage keyboard's keys and controls, lit warm from one side" fetchpriority="high" decoding="async">
+      </div>
+      <div class="layer layer--light" aria-hidden="true"></div>
+
+      <header class="nav">
+        <a class="brand" href="/" aria-label="Bandish Live home"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#band">Band sessions</a>
+          <a href="#plans">Plans</a>
+        </nav>
+      </header>
+
       <div class="hero-copy">
-        <p class="eyebrow">For wedding, sangeet and live Bollywood bands</p>
-        <h1>Keep the whole band on the same bar.</h1>
-        <p class="lede">Bollywood chord charts written and checked by working musicians, laid out bar by bar. Change key in one tap, build your sets, and let every phone follow the MD live.</p>
-        <p class="tagline">Great charts, ready to play. Or make your own and share with the band.</p>
+        <h1 id="hero-h"><span class="l">Pro Bollywood</span><span class="l gold">chord sheets.</span><span class="l">Gig ready.</span></h1>
+        <p class="tagline">
+          <span>Written and checked by working musicians.</span>
+          <span>Any key in one tap. Every set on your phone, signal or not. The whole band on the same bar.</span>
+        </p>
         <div class="actions">
-          <a class="btn" href="https://apps.apple.com/app/id6822815407">
-            <svg class="apple" viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
-            Get Bandish Live on the App Store
+          <a class="btn" href="https://apps.apple.com/app/id6822815407" data-magnetic>
+            <svg viewBox="0 0 17 20" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            Get it on the App Store
           </a>
-          <a class="btn btn-ghost" href="#plans">See the plans</a>
-        </div>
-        <p class="fine">Bandish Live is in App Store review now. The download link will work once Apple approves it. For iPhone and iPad; Android coming soon. New accounts get a 14-day free Premium trial.</p>
-      </div>
-
-      <div class="phone-wrap" aria-hidden="true">
-        <div class="phone">
-          <div class="phone-top">
-            <span class="live-dot"></span> Band session · <b>R7KQ2M</b>
-          </div>
-          <div class="song">
-            <span class="song-title">Song 4 · Sangeet set</span>
-            <span class="key">Key: Dm</span>
-          </div>
-          <p class="sec">Chorus <span>x2</span></p>
-          <div class="bars">
-            <span>Dm - - -</span><span>C - - -</span>
-            <span class="now">Am - - -</span><span>Bb - - -</span>
-            <span>Dm - G -</span><span>C - - -</span>
-            <span>Am - - -</span><span>Bb - - - <em>4 bar fill</em></span>
-          </div>
-          <p class="sec">Verse</p>
-          <div class="bars">
-            <span>Gm - - -</span><span>Dm - - -</span>
-            <span>Bb - C -</span><span>Dm - - -</span>
-          </div>
-          <div class="keys">
-            <button tabindex="-1">− key</button><b>Dm</b><button tabindex="-1">key +</button>
-          </div>
+          <a class="link" href="#plans">Start with 14 days of Premium free</a>
         </div>
       </div>
-    </section>
 
-    <section class="moments" aria-labelledby="moments-h">
-      <h2 id="moments-h" class="section-h">Made for the moments that go wrong on a gig</h2>
-      <div class="moment-grid">
-        <article>
-          <p class="m-q">The singer wants it a tone lower, two minutes before the first dance.</p>
-          <p class="m-a">One tap and the chart is in the new key, with every chord spelled properly for that key. No scribbling over the old ones.</p>
-        </article>
-        <article>
-          <p class="m-q">The couple swapped three songs this morning.</p>
-          <p class="m-a">Reorder the set, put each song in the right key, and share it with the band before soundcheck.</p>
-        </article>
-        <article>
-          <p class="m-q">Your dep keys player has never played half the set.</p>
-          <p class="m-a">Start a band session. Their phone follows the song you're on and the bar you tap, so they always know where you are. They can join on a free account.</p>
-        </article>
-        <article>
-          <p class="m-q">The lights go down for the sangeet and you can hardly see your stand.</p>
-          <p class="m-a">Chords, beats, repeats and cue words read at a glance. Turn the text size up until it reads easily from where you stand.</p>
-        </article>
+      <div class="strip" data-strip data-key="Dm" aria-labelledby="strip-h">
+        <div class="strip-head">
+          <p class="song" id="strip-h"><b>Bulleya</b> · Chorus<span class="extra"> · try a key</span></p>
+          <div class="keyctl" role="group" aria-label="Change key">
+            <button type="button" data-down aria-label="Key down a semitone">−</button>
+            <span class="keyname" aria-hidden="true"><span>Dm</span></span>
+            <button type="button" data-up aria-label="Key up a semitone">+</button>
+          </div>
+        </div>
+        <div class="bars">
+          <p class="bar"><span class="beat"><span class="chord">Dm</span></span><span class="beat dash">-</span><span class="beat"><span class="chord">F</span></span><span class="beat dash">-</span></p>
+          <p class="bar"><span class="beat"><span class="chord">Bb</span></span><span class="beat dash">-</span><span class="beat"><span class="chord">Gm</span></span><span class="beat dash">-</span></p>
+          <p class="bar"><span class="beat"><span class="chord">Am</span></span><span class="beat dash">-</span><span class="beat"><span class="chord">C</span></span><span class="beat dash">-</span></p>
+          <p class="bar"><span class="beat"><span class="chord">Bb</span></span><span class="beat dash">-</span><span class="beat"><span class="chord">Dm</span></span><span class="beat dash">-</span></p>
+        </div>
+        <p class="visually-hidden" data-live aria-live="polite"></p>
+        <ul class="features" aria-label="What the app does">
+          <li>Transpose to any key</li>
+          <li>Works offline</li>
+          <li>Sync the whole band</li>
+          <li>Add lyric cues</li>
+        </ul>
       </div>
-    </section>
-
-    <section id="features" class="features" aria-labelledby="features-h">
-      <p class="eyebrow">What's in the app</p>
-      <h2 id="features-h" class="section-h">Everything the chart on your stand should do</h2>
-      <div class="feature-grid">
-        <article>
-          <h3>Charts you can read on a dark stage</h3>
-          <p>Bollywood songs written and checked by working musicians, laid out bar by bar. Chords, beats, repeats like x2, short lyric cue words and notes such as "Synth" or "4 bar fill". You see it at a glance, mid-song.</p>
-        </article>
-        <article>
-          <h3>Any key, one tap</h3>
-          <p>The singer calls a new key and you're there instantly, with the chords spelled correctly for it. Turn the text size up when the phone is on a stand at arm's length.</p>
-        </article>
-        <article>
-          <h3>Make it yours</h3>
-          <p>Always play a fill into the chorus that's never on the chart? Add your own chord changes and notes to any chart, kept as your own version. Got charts of your own? Write them, or import a typed PDF chart, on a computer, then play them from the app.</p>
-          <p class="tag">Pro: your own versions · MD Solo: your own charts</p>
-        </article>
-        <article>
-          <h3>Sets for every gig</h3>
-          <p>Put the songs in order, each in the right key, and share the set with the band. Every song in your sets, and every chart you've opened, is saved on your phone, so a basement venue or a marquee with no signal is no problem.</p>
-          <p class="tag">MD Solo: sets · Premium: sharing</p>
-        </article>
-        <article>
-          <h3>Band sessions, live</h3>
-          <p>The MD starts a session from a set and shares a 6-character code. Move to the next song and every phone goes with you; tap a bar to show everyone where you are. Each player can read in their own key.</p>
-          <p class="tag">Premium for the MD · bandmates join free</p>
-        </article>
-        <article>
-          <h3>Chord keyboard</h3>
-          <p>A chord you don't play often? The chord keyboard shows the shape on a keyboard, so you can check it before the song comes round.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="session" class="session" aria-labelledby="session-h">
-      <div class="session-copy">
-        <p class="eyebrow">Band sessions</p>
-        <h2 id="session-h" class="section-h">One leader. Every phone on the same song.</h2>
-        <ol class="steps">
-          <li>The MD or band leader starts a session and gets a 6-character code.</li>
-          <li>Share the code with the band before the first set. Bandmates join on their own account, even a free one.</li>
-          <li>Everyone's phone follows the song the leader is on, and the bar they tap, live.</li>
-          <li>Each player reads in their own key.</li>
-        </ol>
-        <p class="note">Only the leader needs Premium. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11. New accounts get 14 days of Premium free.</p>
-      </div>
-      <div class="code-card" aria-hidden="true">
-        <span class="code-label">Session code</span>
-        <span class="code">R7KQ2M</span>
-        <span class="code-foot">Read it out, or send it to the band group.</span>
-      </div>
-    </section>
-
-    <section id="plans" class="plans" aria-labelledby="plans-h">
-      <p class="eyebrow">Plans</p>
-      <h2 id="plans-h" class="section-h">Start free. Pick the plan that fits the way you play.</h2>
-      <p class="plans-intro">UK prices. Plans are bought through the App Store and renew automatically. You can cancel any time in your Apple ID settings. New accounts get a 14-day free Premium trial.</p>
-      <div class="plan-grid">
-        <article class="plan">
-          <h3>Free</h3>
-          <p class="price">£0</p>
-          <p>Transpose, text size and 5 charts a month. A good way to see how the charts read at your next rehearsal.</p>
-        </article>
-        <article class="plan">
-          <h3>Pro</h3>
-          <p class="price">£8.99<span>/month</span></p>
-          <p class="alt">or £79 a year</p>
-          <p>Every chart, plus your own changes and notes.</p>
-        </article>
-        <article class="plan">
-          <h3>MD Solo</h3>
-          <p class="price">£27.99<span>/month</span></p>
-          <p class="alt">or £239 a year</p>
-          <p>Everything in Pro, plus sets and your own charts. For the MD who builds the show.</p>
-        </article>
-        <article class="plan plan-hi">
-          <p class="badge">For the whole band</p>
-          <h3>Premium</h3>
-          <p class="price">£35<span>/month</span></p>
-          <p class="alt">or £299 a year · you plus up to 5 bandmates</p>
-          <p class="price price-2">£49<span>/month</span></p>
-          <p class="alt">or £419 a year · you plus up to 11 bandmates</p>
-          <p>Everything, plus live band sessions and sharing sets and charts. Bandmates join free.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="faq" class="faq" aria-labelledby="faq-h">
-      <h2 id="faq-h" class="section-h">Questions from the bandstand</h2>
-      <details>
-        <summary>Does it work with no signal?</summary>
-        <p>Yes. Every chart you've opened, and every song in your sets, is saved on your phone, so it opens in a basement venue or a marquee in a field.</p>
-      </details>
-      <details>
-        <summary>What if the singer changes key on the night?</summary>
-        <p>Tap the new key and the chart moves with it, with the chords spelled correctly for that key. In a band session, each player can read in their own key.</p>
-      </details>
-      <details>
-        <summary>Do our dep players need to pay to join?</summary>
-        <p>Yes, and they don't need to pay. Only the MD needs Premium. Deps join with the code on their own account, even a free one, and charts they open in the session don't use up their free charts. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11.</p>
-      </details>
-      <details>
-        <summary>Can I use my own charts?</summary>
-        <p>Yes. With MD Solo or Premium you can write your own charts, or import a typed PDF chart, on a computer, then play them from the app. Sharing them with your bandmates is part of Premium. On Pro you can add your own changes and notes to any chart, kept as your own version.</p>
-      </details>
-      <details>
-        <summary>Is it on Android?</summary>
-        <p>Not yet. Bandish Live is for iPhone and iPad. Android is coming soon.</p>
-      </details>
-      <details>
-        <summary>How do I cancel?</summary>
-        <p>Plans are bought through the App Store and renew automatically. You can cancel any time in your Apple ID settings.</p>
-      </details>
-    </section>
-
-    <section class="closing" aria-labelledby="closing-h">
-      <span class="mark mark-lg" aria-hidden="true">सा</span>
-      <h2 id="closing-h">Your next gig, sorted before soundcheck.</h2>
-      <p>Clean charts, the right key and your own notes, all on the phone in your pocket. Bandish Live is in App Store review now, and new accounts get a 14-day free Premium trial.</p>
-      <a class="btn" href="https://apps.apple.com/app/id6822815407">Get Bandish Live on the App Store</a>
     </section>
   </main>
 
-  <footer class="foot">
-    <span>© 2026 Bandish Live (formerly Bollywood Music Chords)</span>
-    <nav aria-label="Legal">
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="support.html">Support</a>
-    </nav>
-  </footer>
+  <script src="site.js" defer></script>
 </body>
 </html>
