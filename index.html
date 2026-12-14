@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -96,52 +96,73 @@
 
     <section class="how" id="how" aria-labelledby="how-h">
       <div class="how-copy">
-        <h2 id="how-h">How Bandish Live works, from setlist to stage</h2>
-        <p class="intro">Three steps before a gig: find each song, set it up the way you play it, and save it in tonight's set.</p>
-        <ol class="steps">
+        <h2 id="how-h">From setlist to stage</h2>
+        <p class="intro">Three steps before a gig. Point at a step to see it in the app.</p>
+        <ol class="steps" role="list">
           <li>
-            <h3>Find the song</h3>
-            <p>The setlist arrives. Search each song and open a chart checked bar by bar by working musicians: <span class="mono">Dm - F -</span>, x2 repeats, lyric cues.</p>
-            <p class="plan">Free for 5 charts a month · Pro for every chart</p>
+            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-pressed="false">
+              <span class="num" aria-hidden="true">1</span>
+              <span class="step-body">
+                <span class="step-title">Find the song</span>
+                <span class="step-text">Create a setlist from our growing catalogue, with new songs added regularly. Search each song and open a chart checked bar by bar by pro-musicians.</span>
+                <span class="plan">85 songs so far · Free for 5 charts a month</span>
+              </span>
+            </button>
           </li>
           <li>
-            <h3>Make it yours</h3>
-            <p>Soundcheck: the singer wants it a tone lower. One tap re-spells every chord for the new key. Size the text, then add your own changes and notes.</p>
-            <p class="plan">Key and text size free · your own changes with Pro</p>
+            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-pressed="true">
+              <span class="num" aria-hidden="true">2</span>
+              <span class="step-body">
+                <span class="step-title">Make it yours</span>
+                <span class="step-text">Soundcheck: the singer wants it a key lower. One tap transposes every chord in the new key. Size the text, then add your own changes and notes.</span>
+                <span class="plan">Key and text size free · your own changes with Pro</span>
+              </span>
+            </button>
           </li>
           <li>
-            <h3>Save the set</h3>
-            <p>The night before, put the songs in running order, each in its own key. The whole set is saved on your phone, so it opens with no signal.</p>
-            <p class="plan">MD Solo and Premium</p>
+            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-pressed="false">
+              <span class="num" aria-hidden="true">3</span>
+              <span class="step-body">
+                <span class="step-title">Save and share the set</span>
+                <span class="step-text">The night before, put the songs in running order, each in its own key. <span class="share">Share the set with your band.</span> The whole set is saved on your phone, so it opens with no signal.</span>
+                <span class="plan">Sets with MD Solo · sharing and band sessions with Premium</span>
+              </span>
+            </button>
           </li>
         </ol>
       </div>
 
-      <!-- The app's chart screen, drawn in HTML so it stays sharp and true to the app. -->
-      <div class="device" data-reveal aria-label="The Bulleya chart in the app, in E minor, in tonight's set">
-        <div class="screen">
-          <div class="app-top">
-            <div><p class="app-title">Bulleya</p><p class="app-sub">Song 3 of 12</p></div>
-            <div class="app-key"><span>−</span><b>Em</b><span>+</span></div>
+      <!-- The app's screens, drawn in HTML from the real Bulleya chart. The key follows the hero's key. -->
+      <div class="stage" data-stage="chart" data-reveal>
+        <svg class="beams" aria-hidden="true"></svg>
+        <div class="mate mate--l" aria-hidden="true"><div class="mate-screen" data-mate="Guitar"></div></div>
+        <div class="mate mate--r" aria-hidden="true"><div class="mate-screen" data-mate="Bass"></div></div>
+        <div class="mate mate--b" aria-hidden="true"><div class="mate-screen" data-mate="Keys 2"></div></div>
+        <div class="device" id="demo-phone" role="region" aria-label="The app, showing the Bulleya chart" aria-live="polite">
+          <div class="screen">
+            <div class="view view--library" data-view="library" hidden>
+              <p class="lib-title">Songs</p>
+              <p class="lib-search">Search 85 songs</p>
+              <div class="lib-list"><ul data-library></ul></div>
+            </div>
+            <div class="view view--chart" data-view="chart">
+              <div class="band-strip" data-band-strip hidden><span class="live-dot"></span>Band session · <b>R7KQ2M</b></div>
+              <div class="app-top">
+                <p class="app-title">Bulleya</p>
+                <div class="app-key"><button type="button" data-phone-down aria-label="Key down">−</button><b data-phone-key>Dm</b><button type="button" data-phone-up aria-label="Key up">+</button></div>
+                <div class="meta">
+                  <p class="app-sub">Ae Dil Hai Mushkil · 2016 · Amit Mishra and Shilpa Rao</p>
+                  <p class="app-time">85 bpm · 4/4</p>
+                </div>
+              </div>
+              <div class="app-chart" data-chart></div>
+            </div>
           </div>
-          <p class="app-sec">Intro</p>
-          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
-          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
-          <p class="app-sec">Prechorus</p>
-          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
-          <div class="app-row"><span>Em - G -</span><span>C - Am -</span></div>
-          <div class="app-row"><span>Am7/F - - -</span><span>B7 - - -</span></div>
-          <p class="app-sec">Chorus <i>x2</i></p>
-          <div class="app-row"><span class="now">Em - G -</span><span>C - Am -</span></div>
-          <div class="app-row"><span>Bm - D -</span><span>C - Em -<em>4 bar fill</em></span></div>
-          <p class="app-sec">Music 1</p>
-          <div class="app-row"><span>Em - G -<em>Synth</em></span><span>C - Am -</span></div>
-          <div class="app-foot"><span class="ok">Ready offline</span><span>Next: song 4</span></div>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="site.js?v=6" defer></script>
+  <script src="site.js?v=12" defer></script>
 </body>
 </html>
