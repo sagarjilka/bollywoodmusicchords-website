@@ -18,10 +18,13 @@
   <meta name="theme-color" content="#0b0807">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preload" as="image" type="image/avif" href="img/keys-1280.avif" imagesrcset="img/keys-800.avif 800w, img/keys-1280.avif 1280w, img/keys-1920.avif 1920w" imagesizes="(max-width: 900px) 100vw, 62vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=26">
+  <!-- Fonts load without holding up the first paint; text shows in a fallback face for a moment if they're slow. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="site.css?v=28">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,7 +82,7 @@
       <div class="layer layer--light" aria-hidden="true"></div>
 
       <header class="nav">
-        <a class="brand" href="/" aria-label="Bandish Live home"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
         <nav class="nav-links" aria-label="Main">
           <a href="#how">How it works</a>
           <a href="#charts">My charts</a>
@@ -138,8 +141,8 @@
         <p class="visually-hidden" data-step-live aria-live="polite"></p>
         <ol class="steps" role="list">
           <li>
-            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-current="false" aria-labelledby="st-1" aria-describedby="sd-1">
-              <span class="num" aria-hidden="true">1</span>
+            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-current="false">
+              <span class="num" id="sn-1">1</span>
               <span class="step-body">
                 <span class="step-title" id="st-1">Find the song</span>
                 <span class="step-text" id="sd-1">Create a setlist from our growing catalogue, with new songs added regularly. Search each song and open a chart checked bar by bar by pro-musicians.</span>
@@ -148,8 +151,8 @@
             </button>
           </li>
           <li>
-            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-current="true" aria-labelledby="st-2" aria-describedby="sd-2">
-              <span class="num" aria-hidden="true">2</span>
+            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-current="true">
+              <span class="num" id="sn-2">2</span>
               <span class="step-body">
                 <span class="step-title" id="st-2">Make it yours</span>
                 <span class="step-text" id="sd-2">Soundcheck: the singer wants it a key lower. One tap transposes every chord in the new key. Size the text, then add your own changes and notes.</span>
@@ -158,8 +161,8 @@
             </button>
           </li>
           <li>
-            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-current="false" aria-labelledby="st-3" aria-describedby="sd-3">
-              <span class="num" aria-hidden="true">3</span>
+            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-current="false">
+              <span class="num" id="sn-3">3</span>
               <span class="step-body">
                 <span class="step-title" id="st-3">Save and share the set</span>
                 <span class="step-text" id="sd-3">The night before, put the songs in running order, each in its own key. <span class="share">Share the set with your band.</span> The whole set is saved on your phone, so it opens with no signal.</span>
@@ -311,7 +314,7 @@
 
   <footer class="foot">
     <div class="foot-row">
-      <a class="brand" href="/" aria-label="Bandish Live home"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
       <nav aria-label="Legal">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
@@ -322,6 +325,6 @@
   </footer>
 
 
-  <script src="site.js?v=27" defer></script>
+  <script src="site.js?v=28" defer></script>
 </body>
 </html>
