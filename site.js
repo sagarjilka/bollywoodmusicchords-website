@@ -38,6 +38,7 @@ const SONG = {
     { name: "INTRO", repeat: 3, bars: ["Dm - F -", "Bb - Gm -", "Dm - F -", "Bb - Gm -"] },
     { name: "pre-chorus", repeat: 2, bars: ["Dm - F -", "Bb - Gm -", "Dm - F -", "Bb - Gm -", "Gm7/Eb - - -", "A7 - - -"] },
     { name: "chorus (hook)", repeat: 4, bars: ["Dm - F -", "Bb - Gm -", "Am - C -", "Bb - Dm -"] },
+    { name: "Music 1", repeat: 2, bars: ["Dm - F -", "Bb - Gm -", "Dm - F -", "Bb - Gm -"] },
     { name: "VERSE 1", repeat: 1, bars: ["Dm - - -", "C/D - - -", "Bb/D - - -", "F/D - A -", "Dm - F -", "C/D - Am -", "Gm - Bb -", "F - - -"] },
   ],
 };
@@ -98,7 +99,7 @@ if (strip) {
   state.listeners.push((delta) => {
     rollKey(keyBox, delta);
     swapChords(chords, delta);
-    live.textContent = `Key ${keyName()}: ${chords.map((c) => chordIn(c.dataset.chord)).join(", ")}`;
+    live.textContent = `Key ${keyName()}`;
   });
   strip.querySelector("[data-down]").addEventListener("click", () => setKey(-1));
   strip.querySelector("[data-up]").addEventListener("click", () => setKey(1));
@@ -108,46 +109,68 @@ if (strip) {
 const stage = document.querySelector("[data-stage]");
 if (stage) {
   const chart = stage.querySelector("[data-chart]");
-  const barHtml = (bar) => beats(bar).map((b) => b === "-" ? '<i class="d">-</i>' : `<b class="chord" data-chord="${b}">${b}</b>`).join(" ");
+  const stepLive = document.querySelector("[data-step-live]");
+  // A bar on four beat columns, like the app: a long chord (Gm7/Eb) runs over the dash after it,
+  // which is then hidden, so nothing moves when the key changes.
+  const barHtml = (bar) => beats(bar).map((b) => b === "-" ? '<i class="d">-</i>' : `<b class="chord" data-chord="${b}">${b}</b>`).join("");
+  const fitBars = (root) => root.querySelectorAll(".bar4").forEach((bar) => {
+    const cells = [...bar.children];
+    cells.forEach((c, i) => { if (c.classList.contains("d")) c.classList.toggle("under", !!cells[i - 1] && cells[i - 1].classList.contains("chord") && cells[i - 1].textContent.length > 3); });
+  });
+  let number = 0;
   chart.innerHTML = SONG.sections.map((sec, s) => {
     const rows = [];
     for (let i = 0; i < sec.bars.length; i += 2) rows.push(sec.bars.slice(i, i + 2));
-    return `<p class="app-sec">${sec.name}${sec.repeat > 1 ? ` <i>x${sec.repeat}</i>` : ""}</p>` +
-      rows.map((r, ri) => `<div class="app-row">${r.map((bar, bi) => `<span data-bar="${s}-${ri * 2 + bi}">${barHtml(bar)}</span>`).join("")}</div>`).join("");
+    return `<p class="app-sec">${sec.name}</p>` + rows.map((r, ri) => {
+      const last = ri === rows.length - 1 && sec.repeat > 1;
+      return `<div class="app-row${last ? " has-rep" : ""}">${r.map((bar, bi) => `<span data-bar="${s}-${ri * 2 + bi}"><small>${++number}</small><span class="bar4">${barHtml(bar)}</span></span>`).join("")}${last ? `<em class="rep">x${sec.repeat}</em>` : ""}</div>`;
+    }).join("");
   }).join("");
+  fitBars(chart);
 
-  // Bandmates' phones: the chorus, following the MD.
-  for (const mate of stage.querySelectorAll("[data-mate]")) {
-    mate.innerHTML = `<p class="m-strip"><span class="live-dot"></span>Following MD</p><p class="m-title">Bulleya · <b class="m-key">${SONG.key}</b></p><p class="m-role">${mate.dataset.mate}</p>` +
-      `<p class="app-sec">chorus (hook)</p>` +
-      [0, 2].map((i) => `<div class="app-row">${[i, i + 1].map((b) => `<span data-bar="${CHORUS}-${b}">${barHtml(SONG.sections[CHORUS].bars[b])}</span>`).join("")}</div>`).join("");
+  // Bandmates' phones show the chorus in the set's key; only the marked bar travels to them, as in the app.
+  const mates = [...stage.querySelectorAll("[data-mate]")];
+  for (const mate of mates) {
+    mate.innerHTML = `<p class="m-strip"><span class="live-dot"></span><b>R7KQ2M</b> · Song 3 of 12</p><p class="m-sub">Following Ravi</p><p class="m-title">Bulleya · <b class="m-key">${SONG.key}</b></p>` +
+      `<p class="app-sec">${SONG.sections[CHORUS].name}</p>` +
+      [0, 2].map((i) => `<div class="app-row">${[i, i + 1].map((b) => `<span data-bar="${CHORUS}-${b}"><span class="bar4">${barHtml(SONG.sections[CHORUS].bars[b])}</span></span>`).join("")}</div>`).join("");
+    fitBars(mate);
   }
+  const setMatesToCurrentKey = () => mates.forEach((m) => {
+    m.querySelectorAll(".chord").forEach((c) => (c.textContent = chordIn(c.dataset.chord)));
+    m.querySelector(".m-key").textContent = keyName();
+    fitBars(m);
+  });
 
-  const phoneChords = () => [...stage.querySelectorAll(".chord")];
   const phoneKey = stage.querySelector("[data-phone-key]");
   phoneKey.innerHTML = `<span>${SONG.key}</span>`;
   state.listeners.push((delta) => {
     rollKey(phoneKey, delta);
-    swapChords(phoneChords(), delta);
-    stage.querySelectorAll(".m-key").forEach((k) => (k.textContent = keyName()));
+    const els = [...chart.querySelectorAll(".chord")];
+    swapChords(els, delta);
+    setTimeout(() => fitBars(chart), reduced.matches || !delta ? 0 : 120);
   });
   stage.querySelector("[data-phone-down]").addEventListener("click", () => setKey(-1));
   stage.querySelector("[data-phone-up]").addEventListener("click", () => setKey(1));
 
-  // The library: the songs in the catalogue (a sample from the 85).
-  const TITLES = ["Aaj Se Teri", "Aaja Piya Tohe", "Abhi Mujhme Kahin", "Bulleya", "Chaand Taare", "Chand Chupa Badal Mein", "Chanda Re", "Dola Re", "Dost Dost Na Raha", "Dream Girl", "Ishaaron Ishaaron", "Ishq Hua", "Ishq Sufiyana", "Jaane Kaha Gaye Woh Din", "Jiya Dhadak Dhadak", "Jiya Jale", "Jo Wada Kiya", "Kabhi Kabhi", "Kabira", "Kahin Door Jab Din", "Kalank", "Khaabon Ke Parindey", "Kya Jaanu Sajan", "Lal Ishq", "Lambi Judai", "Maiya Maiya", "Mann Ki Lagan", "Mere Rang Mein", "Moh Moh Ke Dhaage", "Muqaddar Ka Sikander", "Naadaan Parindey", "Naam Gum Jaayega", "Phir Milenge Chalte Chalte", "Pyar Hua Ikrar", "Saaiyaan", "Sagar Kinaare", "Satyam Shivam Sundaram", "Soch Na Sake", "Sooraj Dooba", "Tu Hi Re", "Tu Is Tarah", "Yeh Dil Tum Bin", "Zaalima", "Zehnaseeb"];
+  // The library: approved song titles exactly as the app lists them (from the dashboard, 14 Dec 2026).
+  const TITLES = ["Aaj Ki Raat (Don)", "Aaj Ki Raat (Stree 2)", "Aaj Main Upar", "Aaj Se Teri", "Aaja Piya Tohe", "Abhi Mujhme Kahin", "Ae Dil Hain Mushkil", "Ae Mere Humsafar", "Ajeeb Daastaan", "Akele Hain To Kya Gham", "Bhor Bhaye Panghat", "Bikhra Ke Zulfen", "Billo Rani", "Bin Tere Sanam", "Bindiya Chamkegi", "Binte Dil", "Bol Na Halke", "Bulleya", "Chaand Mera Dil", "Chaand Taare", "Chaleya", "Chand Chupa Badal Mein", "Chanda Re", "Desi Girl", "Dil Hain Chhota Sa", "Dil Hain Ke Manta Nahin", "Dost Dost Na Raha", "Dream Girl", "Dulhe Ka Sehera", "Duniya Mein Logo Ko", "Gehra Hua", "Gerua", "Har Kisi Ko (Janbaaz)", "Humein Tumse Pyar", "Ishaaron Ishaaron", "Ishq Hua", "Ishq Sufiyana", "Jaaiye Aap Kahan", "Jaane Kaha Gaye Woh Din", "Jag Ghoomeya", "Jiya Jale", "Kabhi Shaam Dhale", "Kabira", "Kahin Door Jab Din", "Kalank", "Karvatein Badaltein Rahe", "Kehdoon tumhein", "Kehena Hi Kya", "Khaabon Ke Parindey", "Kitna Pyaara Vaada", "Kya Hua Tera Vada", "Kya Jaanu Sajan", "Kya Yahi Pyar", "Laal Ishq", "Lambi Judai", "Main Jahan Rahoon", "Maine Poocha Chaand", "Mann Ki Lagan", "Mere Rang Mein", "Mitwa", "Moh Moh Ke Dhaage", "Mujhe Ishq Hai", "Muqaddar Ka Sikander", "Naadaan Parindey", "O Rabba Main To Margaya", "Parda", "Patta Patta", "Pehli Nazar", "Saagar Kinaare", "Shararat", "Soch Na Sake", "Teri Deewani", "Waadiyan Mera Daaman", "Yeh Dil Tum Bin", "Yeh Mera Dil", "Zaalima", "Zehnaseeb"];
   const list = stage.querySelector("[data-library]");
   list.innerHTML = TITLES.map((t) => `<li${t === "Bulleya" ? ' class="here"' : ""}>${t}</li>`).join("");
 
-  /* Steps switch the phone between the app's screens. Point, focus or tap. */
+  /* Steps switch the phone between the app's screens. Point (with a short rest), focus or tap. */
   const steps = [...document.querySelectorAll("[data-step]")];
   const views = [...stage.querySelectorAll("[data-view]")];
   const bandStrip = stage.querySelector("[data-band-strip]");
+  const narrow = window.matchMedia("(max-width: 900px)");
+  const said = { library: "The phone shows the song library.", chart: "The phone shows the Bulleya chart.", band: "The phone shows a band session: the bandmates' phones follow the bar the MD taps." };
   let run = 0;
 
-  function show(step) {
+  function show(step, replay = false) {
+    if (stage.dataset.stage === step && !replay) return;
     stage.dataset.stage = step;
-    steps.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.step === step)));
+    steps.forEach((b) => b.setAttribute("aria-current", String(b.dataset.step === step)));
+    stepLive.textContent = said[step];
     const view = step === "library" ? "library" : "chart";
     views.forEach((v) => (v.hidden = v.dataset.view !== view));
     bandStrip.hidden = step !== "band";
@@ -155,14 +178,13 @@ if (stage) {
     list.getAnimations().forEach((a) => a.cancel());
     if (step === "library" && !reduced.matches) {
       const travel = list.scrollHeight - scroller.clientHeight;
-      if (travel > 0) list.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-travel}px)` }], { duration: 9000, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards", delay: 250 });
+      if (travel > 0) list.animate([{ transform: "translateY(0)" }, { transform: `translateY(${-travel}px)` }], { duration: 14000, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards", delay: 250 });
     }
     clearMarks();
     run += 1;
-    // In a session the MD is on the chorus: bring it into view, as the app keeps the marked bar on screen.
     const chorus = chart.querySelectorAll(".app-sec")[CHORUS];
-    chart.scrollTo({ top: step === "band" ? chorus.offsetTop - chart.offsetTop - 6 : 0, behavior: reduced.matches ? "auto" : "smooth" });
-    if (step === "band") playSession(run);
+    chart.scrollTo({ top: step === "band" ? chorus.offsetTop - chart.offsetTop - 6 : 0, behavior: reduced.matches ? "instant" : "smooth" });
+    if (step === "band") { setMatesToCurrentKey(); playSession(run); }
   }
 
   function clearMarks() { stage.querySelectorAll(".now").forEach((el) => el.classList.remove("now")); stage.querySelector(".beams").innerHTML = ""; }
@@ -172,10 +194,11 @@ if (stage) {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await wait(reduced.matches ? 0 : 650); // let the phones fan out first
     for (let b = 0; b < 4 && id === run; b++) {
-      stage.querySelectorAll(".device .now, .mate .now").forEach((el) => el.classList.remove("now"));
-      const main = stage.querySelector(`.device [data-bar="${CHORUS}-${b}"]`);
+      stage.querySelectorAll(".now").forEach((el) => el.classList.remove("now"));
+      const main = chart.querySelector(`[data-bar="${CHORUS}-${b}"]`);
       main.classList.add("now");
-      if (!reduced.matches) { drawBeams(main); await wait(420); }
+      drawBeams(main);
+      if (!reduced.matches) await wait(420);
       if (id !== run) return;
       stage.querySelectorAll(`.mate [data-bar="${CHORUS}-${b}"]`).forEach((el) => el.classList.add("now"));
       if (reduced.matches) return;
@@ -183,25 +206,22 @@ if (stage) {
     }
   }
 
+  // Beams leave the MD's phone at its edge, level with the marked bar, and land on the same bar on each bandmate's phone.
   function drawBeams(from) {
     const svg = stage.querySelector(".beams");
     const box = stage.getBoundingClientRect();
     svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
-    // Beams leave the MD's phone at its edge, level with the marked bar, and land on the same bar on each bandmate's phone.
     const dev = stage.querySelector(".device").getBoundingClientRect();
     const a = from.getBoundingClientRect();
     const y1 = a.top + a.height / 2 - box.top;
-    const bar = from.dataset.bar;
     svg.innerHTML = [...stage.querySelectorAll(".mate")].map((m) => {
-      const t = (m.querySelector(`[data-bar="${bar}"]`) || m).getBoundingClientRect();
-      const back = m.classList.contains("mate--b");
+      const t = (m.querySelector(`[data-bar="${from.dataset.bar}"]`) || m).getBoundingClientRect();
       const left = m.classList.contains("mate--l");
-      const x1 = back ? dev.left + dev.width / 2 - box.left : (left ? dev.left : dev.right) - box.left;
-      const y1b = back ? dev.top - box.top + 4 : y1;
-      const x2 = back ? t.left + t.width / 2 - box.left : (left ? t.right : t.left) - box.left;
-      const y2 = back ? t.bottom - box.top : t.top + t.height / 2 - box.top;
-      const d = back ? `M${x1},${y1b} C${x1},${y1b - 30} ${x2},${y2 + 30} ${x2},${y2}` : `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`;
-      return `<path class="beam" d="${d}"/><path class="pulse" d="${d}"/>`;
+      const x1 = (left ? dev.left : dev.right) - box.left;
+      const x2 = (left ? t.right : t.left) - box.left;
+      const y2 = t.top + t.height / 2 - box.top;
+      const d = `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`;
+      return `<path class="beam" d="${d}"/>` + (reduced.matches ? "" : `<path class="pulse" d="${d}"/>`);
     }).join("");
     svg.querySelectorAll(".pulse").forEach((p) => {
       const len = p.getTotalLength();
@@ -209,15 +229,23 @@ if (stage) {
       p.animate([{ strokeDashoffset: 28 }, { strokeDashoffset: -len }], { duration: 420, easing: "cubic-bezier(.45,0,.25,1)", fill: "forwards" });
     });
   }
+  if ("ResizeObserver" in window) new ResizeObserver(() => { stage.querySelector(".beams").innerHTML = ""; }).observe(stage);
 
   for (const b of steps) {
-    b.addEventListener("click", () => show(b.dataset.step));
+    b.addEventListener("click", () => {
+      show(b.dataset.step, b.dataset.step === "band");
+      // On a phone the demo sits below the steps: bring it into view so the change can be seen.
+      if (narrow.matches) {
+        const r = stage.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.6 || r.bottom < 0) stage.scrollIntoView({ behavior: reduced.matches ? "instant" : "smooth", block: "center" });
+      }
+    });
     b.addEventListener("focus", () => show(b.dataset.step));
     // Hover intent: a step takes over only after the pointer rests on it, so moving across the list to the phone
     // doesn't flip the phone through every step on the way.
     if (finePointer.matches) {
       let t = 0;
-      b.addEventListener("pointerenter", () => { clearTimeout(t); t = setTimeout(() => { if (stage.dataset.stage !== b.dataset.step) show(b.dataset.step); }, 160); });
+      b.addEventListener("pointerenter", () => { clearTimeout(t); t = setTimeout(() => show(b.dataset.step), 160); });
       b.addEventListener("pointerleave", () => clearTimeout(t));
     }
   }

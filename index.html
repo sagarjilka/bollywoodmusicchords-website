@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&family=Martian+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=12">
+  <link rel="stylesheet" href="site.css?v=15">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,8 +49,8 @@
         <a class="brand" href="/" aria-label="Bandish Live home"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
         <nav class="nav-links" aria-label="Main">
           <a href="#how">How it works</a>
-          <a href="#band">Band sessions</a>
           <a href="#plans">Plans</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </header>
 
@@ -89,7 +89,7 @@
           <li>Transpose to any key</li>
           <li>Works offline</li>
           <li>Sync the whole band</li>
-          <li>Add lyric cues</li>
+          <li>Add your own notes</li>
         </ul>
       </div>
     </section>
@@ -98,34 +98,35 @@
       <div class="how-copy">
         <h2 id="how-h">From setlist to stage</h2>
         <p class="intro">Three steps before a gig. Point at a step to see it in the app.</p>
+        <p class="visually-hidden" data-step-live aria-live="polite"></p>
         <ol class="steps" role="list">
           <li>
-            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-pressed="false">
+            <button type="button" class="step" data-step="library" aria-controls="demo-phone" aria-current="false" aria-labelledby="st-1" aria-describedby="sd-1">
               <span class="num" aria-hidden="true">1</span>
               <span class="step-body">
-                <span class="step-title">Find the song</span>
-                <span class="step-text">Create a setlist from our growing catalogue, with new songs added regularly. Search each song and open a chart checked bar by bar by pro-musicians.</span>
-                <span class="plan">85 songs so far · Free for 5 charts a month</span>
+                <span class="step-title" id="st-1">Find the song</span>
+                <span class="step-text" id="sd-1">Create a setlist from our growing catalogue, with new songs added regularly. Search each song and open a chart checked bar by bar by pro-musicians.</span>
+                <span class="step-plan">85 songs so far · Free for 5 charts a month</span>
               </span>
             </button>
           </li>
           <li>
-            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-pressed="true">
+            <button type="button" class="step" data-step="chart" aria-controls="demo-phone" aria-current="true" aria-labelledby="st-2" aria-describedby="sd-2">
               <span class="num" aria-hidden="true">2</span>
               <span class="step-body">
-                <span class="step-title">Make it yours</span>
-                <span class="step-text">Soundcheck: the singer wants it a key lower. One tap transposes every chord in the new key. Size the text, then add your own changes and notes.</span>
-                <span class="plan">Key and text size free · your own changes with Pro</span>
+                <span class="step-title" id="st-2">Make it yours</span>
+                <span class="step-text" id="sd-2">Soundcheck: the singer wants it a key lower. One tap transposes every chord in the new key. Size the text, then add your own changes and notes.</span>
+                <span class="step-plan">Key and text size free · your own changes with Pro</span>
               </span>
             </button>
           </li>
           <li>
-            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-pressed="false">
+            <button type="button" class="step" data-step="band" aria-controls="demo-phone" aria-current="false" aria-labelledby="st-3" aria-describedby="sd-3">
               <span class="num" aria-hidden="true">3</span>
               <span class="step-body">
-                <span class="step-title">Save and share the set</span>
-                <span class="step-text">The night before, put the songs in running order, each in its own key. <span class="share">Share the set with your band.</span> The whole set is saved on your phone, so it opens with no signal.</span>
-                <span class="plan">Sets with MD Solo · sharing and band sessions with Premium</span>
+                <span class="step-title" id="st-3">Save and share the set</span>
+                <span class="step-text" id="sd-3">The night before, put the songs in running order, each in its own key. <span class="share">Share the set with your band.</span> The whole set is saved on your phone, so it opens with no signal.</span>
+                <span class="step-plan">Sets with MD Solo · sharing and band sessions with Premium</span>
               </span>
             </button>
           </li>
@@ -137,16 +138,15 @@
         <svg class="beams" aria-hidden="true"></svg>
         <div class="mate mate--l" aria-hidden="true"><div class="mate-screen" data-mate="Guitar"></div></div>
         <div class="mate mate--r" aria-hidden="true"><div class="mate-screen" data-mate="Bass"></div></div>
-        <div class="mate mate--b" aria-hidden="true"><div class="mate-screen" data-mate="Keys 2"></div></div>
-        <div class="device" id="demo-phone" role="region" aria-label="The app, showing the Bulleya chart" aria-live="polite">
+        <div class="device" id="demo-phone" role="region" aria-label="The Bandish Live app">
           <div class="screen">
             <div class="view view--library" data-view="library" hidden>
-              <p class="lib-title">Songs</p>
-              <p class="lib-search">Search 85 songs</p>
+              <p class="lib-title">Songs <span>85</span></p>
+              <p class="lib-search">Search songs, films, singers</p>
               <div class="lib-list"><ul data-library></ul></div>
             </div>
             <div class="view view--chart" data-view="chart">
-              <div class="band-strip" data-band-strip hidden><span class="live-dot"></span>Band session · <b>R7KQ2M</b></div>
+              <div class="band-strip" data-band-strip hidden><p><span class="live-dot"></span><b>R7KQ2M</b> · Song 3 of 12</p><p class="bs-sub">You're the MD · tap a bar to show the band</p></div>
               <div class="app-top">
                 <p class="app-title">Bulleya</p>
                 <div class="app-key"><button type="button" data-phone-down aria-label="Key down">−</button><b data-phone-key>Dm</b><button type="button" data-phone-up aria-label="Key up">+</button></div>
@@ -161,8 +161,82 @@
         </div>
       </div>
     </section>
+    <section class="plans" id="plans" aria-labelledby="plans-h">
+      <h2 id="plans-h">Plans for every player</h2>
+      <p class="plans-intro">Start free. UK prices. Plans are bought through the App Store, renew automatically and can be cancelled any time in your Apple ID settings. New accounts get 14 days of Premium free.</p>
+      <div class="plan-grid">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">£0</p>
+          <p class="what">Transpose, text size and 5 charts a month.</p>
+        </article>
+        <article class="plan">
+          <h3>Pro</h3>
+          <p class="price">£8.99<span>/month</span></p>
+          <p class="alt">or £79 a year</p>
+          <p class="what">Every chart, plus your own changes and notes.</p>
+        </article>
+        <article class="plan">
+          <h3>MD Solo</h3>
+          <p class="price">£27.99<span>/month</span></p>
+          <p class="alt">or £239 a year</p>
+          <p class="what">Everything in Pro, plus sets and your own charts.</p>
+        </article>
+        <article class="plan plan--band">
+          <h3>Premium</h3>
+          <p class="price">£35<span>/month</span></p>
+          <p class="alt">or £299 a year · you plus up to 5 bandmates</p>
+          <p class="price price--2">£49<span>/month</span></p>
+          <p class="alt">or £419 a year · you plus up to 11 bandmates</p>
+          <p class="what">Everything, plus band sessions and sharing sets and charts. Bandmates join free.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions from the bandstand</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Does it work with no signal?</summary>
+          <p>Yes. Every chart you've opened, and every song in your sets, is saved on your phone, so it opens in a basement venue or a marquee in a field.</p>
+        </details>
+        <details>
+          <summary>What if the singer changes key on the night?</summary>
+          <p>Tap the new key and the chart moves with it, with the chords spelled correctly for that key. In a band session, each player can read in their own key.</p>
+        </details>
+        <details>
+          <summary>Do our dep players need to pay to join?</summary>
+          <p>No. Only the MD needs Premium. Deps join with the code on their own account, even a free one, and charts they open in the session don't use up their free charts. Premium 6 covers you plus up to 5 bandmates; Premium 12 covers you plus up to 11.</p>
+        </details>
+        <details>
+          <summary>Can I use my own charts?</summary>
+          <p>Yes. With MD Solo or Premium you can write your own charts, or import a typed PDF chart, on a computer, then play them from the app. Sharing them with your bandmates is part of Premium. On Pro you can add your own changes and notes to any chart, kept as your own version.</p>
+        </details>
+        <details>
+          <summary>Is it on Android?</summary>
+          <p>Not yet. Bandish Live is for iPhone and iPad. Android is coming soon.</p>
+        </details>
+        <details>
+          <summary>How do I cancel?</summary>
+          <p>Plans are bought through the App Store and renew automatically. You can cancel any time in your Apple ID settings.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <script src="site.js?v=12" defer></script>
+  <footer class="foot">
+    <div class="foot-row">
+      <a class="brand" href="/" aria-label="Bandish Live home"><span class="mark" aria-hidden="true">सा</span>Bandish Live</a>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+    <p class="credits">© 2026 Bandish Live (formerly Bollywood Music Chords). Photographs: stage keyboard by Peter Heeling / Skitterphoto (CC0); "Close-up Acoustic Guitar" by Pisethinfo, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Close-up_Acoustic_Guitar.jpg">Wikimedia Commons</a>, cropped and toned.</p>
+  </footer>
+
+
+  <script src="site.js?v=15" defer></script>
 </body>
 </html>
